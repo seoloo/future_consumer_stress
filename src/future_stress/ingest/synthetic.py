@@ -21,10 +21,10 @@
     기본 매출 규모, 인구 피라미드)는 '그럴듯한 값'을 직접 정한 것입니다.
     그래서 합성 데이터로 돌린 결과는 공모전 결과표와 숫자가 다릅니다.
 
-    예외: 서울, 경기의 장래인구 증감률은 지어내지 않고 공개 통계(KOSIS)에서 뽑은 표를 씁니다
+    예외: 서울, 경기, 부산의 장래인구 증감률은 지어내지 않고 공개 통계(KOSIS)에서 뽑은 표를 씁니다
     (ingest/data/future_population_change_rates.csv, 만드는 법은 extract_population_rates.py).
     증감 방향을 지어내면 모든 지역이 같은 방향이 되어, 결과에 맞춰 값을 고른 것처럼 보일 수 있어서입니다.
-    부산 구, 군별 장래인구는 출처를 확인하지 못해 아래 change_rate_2040()으로 지어냅니다.
+    부산도 부산통계의 구군단위 장래인구추계(2022-2042)에서 뽑은 증감률을 씁니다.
 
 같은 시드(seed)를 쓰면 언제 실행해도 같은 파일이 나옵니다.
 
@@ -113,8 +113,8 @@ FIVE_YEAR_STARTS = list(range(0, 100, 5))
 BASE_PYRAMID = np.array([3.0, 3.5, 4.0, 4.5, 6.0, 6.5, 6.5, 7.0, 7.5, 8.0,
                          8.5, 8.5, 7.5, 6.0, 4.5, 3.5, 2.5, 1.5, 0.7, 0.3])
 
-# (부산만 사용) 2026 → 2040년 인구 증감률(%)의 기본 방향. 부산 구, 군별 공개 통계의 출처를 확인하지 못해
-# 지어낸 값입니다. 서울, 경기는 공개 통계 표를 씁니다 (make_population_by_year의 rates).
+# (표가 없을 때만 사용) 2026 → 2040년 인구 증감률(%)의 기본 방향. 지금은 서울, 경기, 부산 모두 공개 통계 표를
+# 쓰므로 일반 실행에서는 쓰이지 않고, 표 없이 부르는 경우(rates=None)를 위해 남겨 둡니다.
 def change_rate_2040(start_age):
     if start_age < 20:
         return -30.0
@@ -184,7 +184,7 @@ def make_population_by_year(rng, total_population, years, rates=None):
     """한 지역의 5세 구간 × 연도별 인구를 만듭니다.
 
     Args:
-        rates: {5세 구간 시작 나이: [2030, 2035, 2040 증감률(%)]} (공개 통계 표). None이면 부산처럼
+        rates: {5세 구간 시작 나이: [2030, 2035, 2040 증감률(%)]} (공개 통계 표). None이면
             change_rate_2040()과 지역별 ±6%p 흔들기로 지어냅니다.
 
     Returns:
@@ -489,13 +489,15 @@ def write_synthetic_raw_files(raw_dir, seed=42):
 
     # 1) 장래인구: 시군구마다 5세 구간 × 2015~2042년 인구를 먼저 만들고, 다른 인구 파일도 2026년 값을 기준으로 씁니다.
     all_years = list(range(2015, 2043))
-    # 서울, 경기는 공개 통계에서 뽑은 증감률 표를 쓰고, 부산은 출처를 확인하지 못해 지어낸 방향을 씁니다.
+    # 서울, 경기, 부산 모두 공개 통계에서 뽑은 증감률 표를 씁니다.
     table = load_rates_table()
     seoul_rates = rates_by_region(table, "seoul")
     gyeonggi_rates = rates_by_region(table, "gyeonggi")
+    busan_rates = rates_by_region(table, "busan")
     seoul = {d: make_population_by_year(rng, rng.uniform(150_000, 650_000), all_years, seoul_rates[d])
              for d in SEOUL_DISTRICTS}
-    busan = {d: make_population_by_year(rng, rng.uniform(40_000, 400_000), all_years) for d in BUSAN_DISTRICTS}
+    busan = {d: make_population_by_year(rng, rng.uniform(40_000, 400_000), all_years, busan_rates[d])
+             for d in BUSAN_DISTRICTS}
     gyeonggi = {c: make_population_by_year(rng, rng.uniform(40_000, 1_100_000), all_years, gyeonggi_rates[c])
                 for c in GYEONGGI_CITIES}
 
