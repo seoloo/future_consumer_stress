@@ -2,7 +2,7 @@
 
 확인하는 것
     1. 표의 지역이 합성 지역 목록과 같고, 5세 구간 20개가 빠짐없이 있고, 출처가 적혀 있는지
-    2. 합성 장래인구 파일에서 다시 계산한 증감률이 표와 같은지 (서울, 경기. 부산은 표에 없음)
+    2. 합성 장래인구 파일에서 다시 계산한 증감률이 표와 같은지 (서울, 경기, 부산)
     3. 표에 없는 연도는 직선으로 이어 가는지
     4. 같은 시드면 장래인구 파일도 같은 해시가 나오는지 (결과에 맞춰 값을 고르지 않고, 표만 읽음)
 
@@ -23,17 +23,19 @@ def test_table_covers_synthetic_regions_and_all_age_bands():
     table = load_rates_table()
     assert list(table.columns) == ["출처", "시군구", "연령구간시작", "2030", "2035", "2040"]
     assert not table.isna().any().any()
-    for key, regions in [("seoul", synthetic.SEOUL_DISTRICTS), ("gyeonggi", list(synthetic.GYEONGGI_CITIES))]:
+    for key, regions in [("seoul", synthetic.SEOUL_DISTRICTS), ("gyeonggi", list(synthetic.GYEONGGI_CITIES)),
+                         ("busan", synthetic.BUSAN_DISTRICTS)]:
         rows = table[table["출처"] == SOURCES[key]]
         assert set(rows["시군구"]) == set(regions)
         for region, group in rows.groupby("시군구"):
             assert sorted(group["연령구간시작"]) == synthetic.FIVE_YEAR_STARTS, region
-    assert set(table["출처"]) == set(SOURCES.values())            # 부산은 출처를 확인하지 못해 표에 없음
+    assert set(table["출처"]) == set(SOURCES.values())
 
 
-def test_sources_name_the_kosis_tables():
+def test_sources_name_the_published_tables():
     assert "INH_PB0001_2022_11" in SOURCES["seoul"] and "INH_PB0001_2022_31" in SOURCES["gyeonggi"]
-    assert all("KOSIS" in text for text in SOURCES.values())
+    assert "KOSIS" in SOURCES["seoul"] and "KOSIS" in SOURCES["gyeonggi"]
+    assert "부산통계" in SOURCES["busan"] and "2022-2042" in SOURCES["busan"]
 
 
 def test_generated_future_files_reproduce_the_table(synthetic_raw_dir):

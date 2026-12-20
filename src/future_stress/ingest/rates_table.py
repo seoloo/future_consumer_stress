@@ -15,6 +15,7 @@ TARGET_YEARS = [2030, 2035, 2040]
 SOURCES = {
     "seoul": "KOSIS 국가통계포털, 서울특별시 자치구별 장래인구추계 (orgId=101, tblId=INH_PB0001_2022_11)",
     "gyeonggi": "KOSIS 국가통계포털, 경기도 시군단위 장래인구추계 (orgId=101, tblId=INH_PB0001_2022_31)",
+    "busan": "부산광역시 부산통계(data.busan.go.kr), 구군단위 장래인구추계 (2022-2042, 2024-12-24 게시)",
 }
 
 

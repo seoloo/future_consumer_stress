@@ -24,7 +24,7 @@ from . import experiment_design as ed  # noqa: E402
 DATA_DIR = tableau_export.TABLEAU_DATA_DIR / tableau_export.DATASETS["합성"][1]
 FIGURE_PATH = config.PROJECT_ROOT / "docs" / "insights" / "02_power_curve_synthetic.svg"
 
-SIZES = [17, 49, 196, 400, 1371]                 # 합성 착시성장형은 49개, 분석 대상은 196개, 전체는 1,371개
+SIZES = [17, 46, 196, 400, 1371]                 # 합성 착시성장형은 46개, 분석 대상은 196개, 전체는 1,371개
 COLORS = ["#e34948", "#d98a1c", "#2a78d6", "#2e9e6b", "#6b6a64"]
 
 
