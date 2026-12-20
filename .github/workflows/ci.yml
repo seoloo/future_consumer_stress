@@ -83,6 +83,12 @@ jobs:
           docker compose run --rm dbt compile --target synthetic --vars "{raw_schema: raw_synthetic}"
           python -m pytest -q -rs tests/test_sql_analyses.py -m integration
 
+      - name: KPI 이상 탐지 = 파이썬 재계산, 심은 급등, 급락 (합성 mart)
+        # 앞의 pytest 때는 합성 mart와 컴파일 결과가 없어 건너뛴 테스트라, 여기서 다시 돌림. 로그에서 'passed'(skipped 아님)인지 확인
+        run: |
+          docker compose run --rm dbt compile --target synthetic --vars "{raw_schema: raw_synthetic}"
+          python -m pytest -q -rs tests/test_kpi_anomaly.py -m integration
+
       - name: 운영 상태 점검 (합성)
         # 저장소, raw, gold가 모두 있는지 마지막으로 한 번에 확인. 실패가 있으면 종료 코드 1 (docs/operations.md)
         run: python -m future_stress.ops.health --synthetic
