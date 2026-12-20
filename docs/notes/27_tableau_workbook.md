@@ -24,6 +24,7 @@ Tableau 2026.3에서 열면 결제 원본에서 `Logical Query missing field [ag
 - 같은 비교에서 맞춘 것: relation 이름은 `파일.csv`, 겹치는 열 이름은 `열 (파일.csv)`, 예전 형식 relation과 `_.fcp…` 접두사는 쓰지 않음, 표마다 `capability` 기록과 `__tableau_internal_object_id__` 열.
 - 범주 색은 시트가 아니라 데이터 원본 안의 `<style>`에 두고, 원본 수준에서 그 필드를 `column-instance`로 밝혀야 적용됩니다(Superstore 예제와 같은 자리).
 - 툴팁에 차원을 넣을 때는 `attr:`(ATTR)로 넣어야 합니다. 그대로 넣으면 무효 필드가 되어 산점도가 비었습니다.
+- 대시보드 칸을 흐름 컨테이너(`layout-flow`)에 넣으면 표 시트가 내용 높이만큼 자리를 가져가 비율이 깨졌습니다. 모든 칸을 바깥 `layout-basic` 안에 좌표로 바로 놓아 고정했습니다.
 
 ## 확인한 것
 

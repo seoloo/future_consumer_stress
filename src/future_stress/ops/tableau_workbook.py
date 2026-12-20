@@ -308,8 +308,7 @@ def _datasource_body(src: Source, conn: str) -> str:
         lines.append("        <relation type='collection'>")
         lines += [relation_xml(conn, t, "          ") for t in src.tables]
         lines.append("        </relation>")
-    # 대응표는 필드 이름순으로 적는다. Tableau가 이 목록을 정렬된 것으로 보고 찾기 때문에,
-    # 표 순서대로 두면 한 표의 열을 다른 표에서 찾는 오류(Logical Query missing field)가 난다
+    # 대응표는 Tableau가 저장하는 것처럼 필드 이름순으로 적는다
     lines.append("        <cols>")
     pairs = sorted((f"[{src.local_name(t, col)}]", f"[{t}.csv].[{col}]") for t in src.tables for col, _ in TABLE_COLUMNS[t])
     for key, value in pairs:
@@ -395,8 +394,7 @@ def _datasource_body(src: Source, conn: str) -> str:
     lines.append("        </objects>")
     if src.links:
         lines.append("        <relationships>")
-        # 관계는 표 목록(relation collection)과 같은 순서로 적는다. 순서가 다르면 Tableau가 관계를
-        # 위치로 짝지어, 한 표의 열을 다른 표에서 찾는 오류(Logical Query missing field)가 난다
+        # 관계는 표 목록과 같은 순서(Tableau가 저장하는 순서)로 적는다
         for t in src.tables[1:]:
             key = src.links[t]
             lines += [
