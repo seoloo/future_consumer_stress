@@ -50,3 +50,7 @@ dbt/.user.yml
 # 개인용 메모. 저장소에는 올리지 않음
 private/
 CLAUDE.local.md
+
+# 증감률 표(공개 통계에서 뽑은 증감률만 담음)는 올린다
+!src/future_stress/ingest/data/
+!src/future_stress/ingest/data/*.csv
