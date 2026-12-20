@@ -60,7 +60,7 @@ def test_gold_needs_every_dbt_model_with_rows():
 
 
 def test_mart_needs_every_dbt_model_with_rows():
-    assert len(health.MART_TABLES) == 8                                 # dbt/models/mart/*.sql (기준 표 5, 사실 표 2, KPI 정답지 1)
+    assert len(health.MART_TABLES) == 9                                 # dbt/models/mart/*.sql (기준 표 5, 사실 표 2, KPI 정답지 1, 이상 탐지 1)
     counts = {table: 5 for table in health.MART_TABLES}
     assert health.judge_mart(counts, "mart").status == OK
     del counts["mart_kpi_monthly"]

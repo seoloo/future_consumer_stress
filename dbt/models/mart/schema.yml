@@ -140,3 +140,25 @@ models:
       - name: age_60_plus_amount_share
         description: 60대 이상 이용금액 비중 (%)
         data_tests: [not_null]
+
+  - name: mart_kpi_anomaly
+    description: 월 × 시군구 × 업종 칸마다 전월 대비 변화율이 같은 달의 다른 칸과 얼마나 다른지(robust z)와 급등, 급락 표시. 서울, 부산, 경기만
+    data_tests:
+      - unique_combination: {columns: [base_month, region_key, industry_code]}
+    columns:
+      - {name: base_month, description: "{{ doc('col_base_month') }}"}
+      - {name: province, description: "{{ doc('col_province') }}"}
+      - {name: region_key, description: 시도 + 시군구 (dim_region 열쇠)}
+      - {name: industry_code, description: "{{ doc('col_industry_code') }}"}
+      - {name: amount, description: 이 칸의 이번 달 이용금액 (원)}
+      - {name: prev_month_amount, description: 달력상 바로 전 달의 이용금액. 그 달이 없으면 비어 있음}
+      - {name: amount_change_vs_prev_month, description: 전월 대비 이용금액 증감률 (%). 지난달이 없으면 비어 있음}
+      - {name: is_judged, description: 판정 대상인지. 지난달이 있고 이번 달, 지난달 이용금액이 모두 최소 금액 이상}
+      - {name: judged_cells, description: 그 달의 판정 대상 칸 수}
+      - {name: median_change, description: 그 달 판정 대상 칸들의 변화율 중앙값 (%)}
+      - {name: mad, description: 그 달 변화율의 MAD (%p). 0이면 z를 비움}
+      - {name: robust_z, description: "0.6745 × (변화율 − 중앙값) ÷ MAD. 판정 대상이 아니거나 칸 수가 모자라거나 MAD가 0이면 비어 있음"}
+      - name: anomaly
+        description: 급등 또는 급락. |robust_z|가 기준을 넘을 때만 값이 있음
+        data_tests:
+          - accepted_values: {values: ['급등', '급락'], quote: true}

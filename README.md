@@ -203,7 +203,8 @@ Docker 서비스, dbt, Airflow, 대시보드까지 돌리는 방법은 [시작�
 | [분석 메모 01: 월별 변동 이유](docs/insights/01_monthly_change.md) | 건수 효과, 건당 금액 효과, 연령 구성 효과, 하루 평균 |
 | [분석 메모 02: A/B 실험 설계](docs/insights/02_experiment_design.md) | MDE, 필요한 상권 수, CUPED, A/A |
 | [SQL 분석 쿼리 모음](docs/sql_analyses.md) | 대시보드 숫자를 SQL로 다시 뽑아 정답지와 맞춰 보는 쿼리 6개 |
-| [설계 기록](docs/notes/README.md) | 기술마다 왜 썼고 써 보니 무엇이 좋아졌는지, 부딪힌 문제 (29편) |
+| [KPI 이상 탐지](docs/kpi_anomaly.md) | 같은 달 안에서 칸끼리 견줘 급등, 급락한 시군구 × 업종을 찾는 표 |
+| [설계 기록](docs/notes/README.md) | 기술마다 왜 썼고 써 보니 무엇이 좋아졌는지, 부딪힌 문제 (30편) |
 | [작업 일지](docs/notes/PROGRESS.md) | 날짜별로 한 일과 확인한 숫자 |
 | [시작하기](docs/getting_started.md) | 설치, 실행, 저장소 구성 |
 | [운영 매뉴얼](docs/operations.md) | 매달 할 일, 지난달 다시 돌리기, 실패했을 때 |

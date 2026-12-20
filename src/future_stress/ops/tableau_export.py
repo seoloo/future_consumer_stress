@@ -41,8 +41,10 @@ DATASETS = {
     "합성": ("synthetic_mart", "synthetic"),
 }
 
-# 내보내는 표 = dbt/models/mart/*.sql 전부 (상태 점검 health.MART_TABLES와 같은 규칙)
-MART_TABLES = sorted(path.stem for path in (config.PROJECT_ROOT / "dbt" / "models" / "mart").glob("*.sql"))
+# 내보내는 표 = dbt/models/mart/*.sql 중 화면에 쓰는 것 (상태 점검 health.MART_TABLES에서 칸별 이상 탐지 표만 뺌, 화면에 쓰지 않음)
+NOT_EXPORTED = {"mart_kpi_anomaly"}
+MART_TABLES = sorted(path.stem for path in (config.PROJECT_ROOT / "dbt" / "models" / "mart").glob("*.sql")
+                     if path.stem not in NOT_EXPORTED)
 
 TABLEAU_DATA_DIR = config.PROJECT_ROOT / "tableau" / "data"
 
