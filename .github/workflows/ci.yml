@@ -75,6 +75,14 @@ jobs:
         # -rs: 건너뛴 테스트의 이유를 보여 줌. 건너뛰면 통과처럼 보이므로 로그에서 'passed'인지 확인
         run: python -m pytest -q -rs tests/test_experiment_design.py -m integration
 
+      - name: SQL 분석 쿼리 = 정답지 (합성 mart)
+        # 읽기 계정을 만들고, dbt가 analyses를 SQL로 컴파일한 뒤, 읽기 계정으로 돌려 정답지와 맞춰 봄.
+        # 앞의 pytest 때는 컴파일 결과가 없어 건너뛴 테스트라, 여기서 다시 돌림. 로그에서 'passed'(skipped 아님)인지 확인
+        run: |
+          python -m future_stress.storage.bi_reader
+          docker compose run --rm dbt compile --target synthetic --vars "{raw_schema: raw_synthetic}"
+          python -m pytest -q -rs tests/test_sql_analyses.py -m integration
+
       - name: 운영 상태 점검 (합성)
         # 저장소, raw, gold가 모두 있는지 마지막으로 한 번에 확인. 실패가 있으면 종료 코드 1 (docs/operations.md)
         run: python -m future_stress.ops.health --synthetic

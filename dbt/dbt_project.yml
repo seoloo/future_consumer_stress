@@ -19,6 +19,7 @@ profile: future_stress
 model-paths: ["models"]
 seed-paths: ["seeds"]
 macro-paths: ["macros"]
+analysis-paths: ["analyses"]   # 정답지와 맞춰 보는 SQL 모음 (dbt/analyses/, 기록: docs/notes/29_sql_analyses.md)
 test-paths: ["tests"]
 target-path: "target"
 clean-targets: ["target", "logs"]
