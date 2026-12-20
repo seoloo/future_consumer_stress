@@ -726,12 +726,12 @@
     <datasource caption="진단" inline="true" name="federated.diagnosis" version="18.1">
       <connection class='federated'>
         <named-connections>
-          <named-connection caption="진단" name="textscan.b830df00ac91d5ea8bf6191df1aa">
+          <named-connection caption="진단" name="textscan.c7fd57d0d3e628b3ba7690906517">
             <connection class="textscan" directory="data/synthetic" filename="fct_market_diagnosis.csv" password="" server="" />
           </named-connection>
         </named-connections>
         <relation type='collection'>
-          <relation connection="textscan.b830df00ac91d5ea8bf6191df1aa" name="fct_market_diagnosis.csv" table="[fct_market_diagnosis#csv]" type="table">
+          <relation connection="textscan.c7fd57d0d3e628b3ba7690906517" name="fct_market_diagnosis.csv" table="[fct_market_diagnosis#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="string" name="analysis_area_key" ordinal="0" />
               <column datatype="string" name="industry_code" ordinal="1" />
@@ -751,7 +751,7 @@
               <column datatype="string" name="strategy" ordinal="15" />
             </columns>
           </relation>
-          <relation connection="textscan.b830df00ac91d5ea8bf6191df1aa" name="dim_analysis_area.csv" table="[dim_analysis_area#csv]" type="table">
+          <relation connection="textscan.c7fd57d0d3e628b3ba7690906517" name="dim_analysis_area.csv" table="[dim_analysis_area#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="string" name="analysis_area_key" ordinal="0" />
               <column datatype="string" name="province" ordinal="1" />
@@ -759,7 +759,7 @@
               <column datatype="boolean" name="has_future_stress" ordinal="3" />
             </columns>
           </relation>
-          <relation connection="textscan.b830df00ac91d5ea8bf6191df1aa" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
+          <relation connection="textscan.c7fd57d0d3e628b3ba7690906517" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="string" name="industry_code" ordinal="0" />
               <column datatype="string" name="industry_name" ordinal="1" />
@@ -1154,7 +1154,7 @@
               <bucket>"회복기회형"</bucket>
             </map>
             <map to="#3f6fb5">
-              <bucket>"성장·방어형"</bucket>
+              <bucket>"지속성장형"</bucket>
             </map>
           </encoding>
         </style-rule>
@@ -1163,7 +1163,7 @@
         <objects>
           <object caption="dim_analysis_area.csv" id="dim_analysis_area.csv_EEF6C26ABFF356E5A548344F4209B85B">
             <properties context=''>
-              <relation connection="textscan.b830df00ac91d5ea8bf6191df1aa" name="dim_analysis_area.csv" table="[dim_analysis_area#csv]" type="table">
+              <relation connection="textscan.c7fd57d0d3e628b3ba7690906517" name="dim_analysis_area.csv" table="[dim_analysis_area#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="string" name="analysis_area_key" ordinal="0" />
                   <column datatype="string" name="province" ordinal="1" />
@@ -1175,7 +1175,7 @@
           </object>
           <object caption="dim_industry.csv" id="dim_industry.csv_7FD112BD9ACB5A3894ADE28246E723BA">
             <properties context=''>
-              <relation connection="textscan.b830df00ac91d5ea8bf6191df1aa" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
+              <relation connection="textscan.c7fd57d0d3e628b3ba7690906517" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="string" name="industry_code" ordinal="0" />
                   <column datatype="string" name="industry_name" ordinal="1" />
@@ -1185,7 +1185,7 @@
           </object>
           <object caption="fct_market_diagnosis.csv" id="fct_market_diagnosis.csv_619C49FFA6D258819055A512A00CD7C1">
             <properties context=''>
-              <relation connection="textscan.b830df00ac91d5ea8bf6191df1aa" name="fct_market_diagnosis.csv" table="[fct_market_diagnosis#csv]" type="table">
+              <relation connection="textscan.c7fd57d0d3e628b3ba7690906517" name="fct_market_diagnosis.csv" table="[fct_market_diagnosis#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="string" name="analysis_area_key" ordinal="0" />
                   <column datatype="string" name="industry_code" ordinal="1" />

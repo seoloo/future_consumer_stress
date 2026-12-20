@@ -72,3 +72,12 @@ def test_connection_name_changes_with_content():
         tw.TABLE_COLUMNS["change_waterfall"].pop()
     name = re.compile(r"textscan\.\w+")
     assert name.search(before).group() != name.search(after).group()
+
+
+def test_market_colors_cover_mart_market_types():
+    # 색 목록의 유형 이름이 dbt mart(gold_market_type)에서 만드는 이름과 같아야 그 유형에 색이 붙는다
+    sql = (tw.ROOT / "dbt" / "models" / "gold" / "gold_market_type.sql").read_text(encoding="utf-8")
+    case = sql[sql.index("case"):sql.index("as market_type")]
+    mart_types = set(re.findall(r"(?:then|else) '([^']+)'", case))
+    assert len(mart_types) == 4
+    assert set(tw.MARKET_COLORS) == mart_types
