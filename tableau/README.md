@@ -24,24 +24,45 @@ docker compose up -d
 
 > **Tableau Public에는 합성만 올립니다.** Public에 올린 통합 문서는 누구나 데이터까지 내려받을 수 있습니다. 원본 카드 결제 집계는 이 PC에서만 봅니다.
 
-## 2. 데이터 연결 (관계)
+## 2. 통합 문서 열기, 데이터 연결
 
-Tableau Public → 연결 → 텍스트 파일 → `fct_card_spending_monthly.csv`를 열고, 같은 폴더의 나머지 CSV를 캔버스로 끌어와 아래처럼 잇습니다.
+만들어 둔 통합 문서 `tableau/future_consumer_stress.twb`를 Tableau Desktop이나 Tableau Public에서 열면 됩니다. CSV는 .twb 기준 상대 경로(`data/synthetic/`)로 읽으므로, 1번에서 합성 CSV를 내보낸 뒤 그대로 열면 화면이 나옵니다. 원본 폴더(`data/original/`)는 읽지 않습니다.
 
-```text
-fct_card_spending_monthly ─┬─ dim_month        base_month = base_month
-  (결제 사실 표, 가운데)      ├─ dim_region       region_key = region_key ─── dim_analysis_area   analysis_area_key
-                            ├─ dim_industry     industry_code = industry_code
-                            └─ dim_age_group    age_group = age_group
+.twb는 손으로 고치지 않고 생성 스크립트로 다시 만듭니다. 필드 이름을 바꿀 때 한 곳만 고치면 되고, 모든 식의 필드가 CSV 열로 풀리는지 검사할 수 있기 때문입니다.
 
-fct_market_diagnosis ─┬─ dim_analysis_area  analysis_area_key = analysis_area_key
-  (상권 진단 사실 표)     └─ dim_industry       industry_code = industry_code
-
-mart_kpi_monthly        따로 둔 정답지. 화면 숫자를 맞춰 볼 때만 씀
+```powershell
+.venv\Scripts\python -m future_stress.ops.tableau_workbook
 ```
 
-- 사실 표 두 개는 단위가 달라(월 × 연령 × 성별 / 상권) 서로 직접 잇지 않습니다. 같은 기준 표(지역, 업종)를 함께 써서 같이 걸러지게 합니다.
-- `base_month`는 숫자(예 202601)로 읽힙니다. 시간 축에는 `dim_month.month_start_date`(날짜)를 쓰고, 이름이 필요하면 `month_label`을 `month_order` 순서로 정렬합니다.
+`--check`를 붙이면 파일을 쓰지 않고 CSV 머리글, 필드 참조만 맞춰 봅니다.
+
+데이터 원본은 **셋으로 나눕니다.** 한 원본에 모두 이으면 지역, 상권, 진단 표 사이에 고리가 생기는데, Tableau 관계 모델은 나무 모양만 받습니다.
+
+```text
+결제   fct_card_spending_monthly ─┬─ dim_age_group    age_group = age_group
+       (사실 표, 가운데)            ├─ dim_industry     industry_code = industry_code
+                                  ├─ dim_month        base_month = base_month
+                                  └─ dim_region       region_key = region_key
+
+진단   fct_market_diagnosis ──────┬─ dim_analysis_area  analysis_area_key = analysis_area_key
+                                  └─ dim_industry       industry_code = industry_code
+
+폭포   change_waterfall           혼자 씀 (월 × 시도마다 다섯 단계)
+
+mart_kpi_monthly                  정답지. 화면 숫자를 맞춰 볼 때만 씀 (통합 문서에는 넣지 않음)
+```
+
+- 조인이 아니라 관계(국수 모양 선)라서, 기준 표를 붙여도 결제 금액이 여러 번 더해지지 않습니다.
+- 기준월, 시도는 **매개 변수**로 고릅니다. 필터와 달리 결제, 폭포 두 원본에 한 번에 걸리고 늘 하나만 고르게 됩니다. 처음 값은 2026-05, 서울특별시입니다.
+- 사실 표 두 개는 단위가 달라(월 × 연령 × 성별 / 상권) 서로 잇지 않습니다. 상권 상세 화면에서는 산점도의 점을 누르면 `analysis_area_key`, `industry_code`로 상권 정보, 연령대 구성 시트를 거르는 필터 동작을 씁니다.
+- `base_month`는 숫자(예 202601)로 읽힙니다. 시간 축에는 `dim_month.month_start_date`(날짜)를 씁니다.
+
+| 대시보드 (1200 × 800 고정) | 시트 |
+|---|---|
+| 개요 | 카드 이용금액, 카드 건당, 카드 전월 대비, 카드 60대 이상, 월별 추이 |
+| 변동 이유 | 폭포 전체, 폭포 원인 (지난달 금액을 0으로 놓고 원인만) |
+| 미래 소비기반 | 진단 산점도, 유형별 건수, 착시성장 비율 |
+| 상권 상세 | 진단 산점도 → 상권 정보, 연령대 구성 |
 
 ## 3. 계산 필드
 
@@ -52,13 +73,15 @@ mart_kpi_monthly        따로 둔 정답지. 화면 숫자를 맞춰 볼 때만
 | 이용금액 | `SUM([amount])` | 숫자 `#,##0` | 개인 결제만 |
 | 이용건수 | `SUM([payment_count])` | 숫자 `#,##0` | 사람 수가 아님 |
 | 건당 이용금액 | `SUM([amount]) / SUM([payment_count])` | 숫자 `#,##0` | 객단가라고 부르지 않음 |
-| 지난달 이용금액 | `LOOKUP(SUM([amount]), -1)` | 숫자 `#,##0` | 표 계산. 다음 방향: `month_start_date`, 시도 등은 구분 기준 |
+| 지난달 이용금액 | `LOOKUP(SUM([amount]), -1)` | 숫자 `#,##0` | 표 계산. 월별 추이 툴팁에만 씀 |
 | 전월 대비 증감률 | `SUM([amount]) / [지난달 이용금액] - 1` | 백분율 소수 2자리 | 첫 달은 비어 있음 |
 | 60대 이상 비중 | `SUM(IF [is_future_customer] THEN [amount] END) / SUM([amount])` | 백분율 소수 2자리 | 미래 고객 = 60대 이상 |
 | 연령대 비중 | `SUM([amount]) / TOTAL(SUM([amount]))` | 백분율 소수 1자리 | 표 계산. 다음 방향: `age_group` |
 | 묶음 Future Stress | `SUM([stress_2040] * [industry_total_amount]) / SUM([industry_total_amount])` | 숫자 소수 2자리 | 큰 상권이 더 무겁게. 그냥 평균 내지 않음 |
 | 분석 대상 수 | `SUM(IF [is_analysis_target] THEN 1 ELSE 0 END)` | 숫자 | 진단 표는 상권 한 줄씩. 원본 기준 176건 |
 | 착시성장 비율 | `SUM(IF [market_type] = '착시성장형' THEN 1 ELSE 0 END) / SUM(IF [is_growing] THEN 1 ELSE 0 END)` | 백분율 소수 1자리 | 원본 기준 17 ÷ 26 = 65.4% |
+
+KPI 카드는 기준월 매개 변수로 고른 달을 식 안에서 찾습니다(`선택 월 이용금액` 등). 한 달만 남기면 `LOOKUP`이 비기 때문에, 전월은 `month_order`(1, 2, 3 … 으로 이어지는 순서)에서 1을 빼 찾습니다. 202601 - 1 = 202600이 되는 문제도 피합니다.
 
 **'지난달'의 함정.** `LOOKUP(…, -1)`은 달력상 전 달이 아니라 **화면에서 바로 앞 칸**을 봅니다. 어떤 달이 빠져 있으면 두 달 전과 비교하게 됩니다. 정답지(SQL)는 달력상 전 달이 없으면 비웁니다. 내보내기 단계에서 이 둘이 다르면 멈추므로, 내보내기가 통과했다면 지금 데이터에는 빠진 달이 없습니다.
 
@@ -106,5 +129,5 @@ mart_kpi_monthly        따로 둔 정답지. 화면 숫자를 맞춰 볼 때만
 
 ## 6. 파일 저장
 
-- 통합 문서는 **`.twb`(텍스트, 데이터 없음)** 로 `tableau/`에 저장해 git에 올립니다. 변경 내역을 diff로 볼 수 있습니다.
+- 통합 문서는 **`.twb`(텍스트, 데이터 없음)** 로 `tableau/`에 저장해 git에 올립니다. 변경 내역을 diff로 볼 수 있습니다. Tableau에서 고친 것을 저장하면 다음에 생성 스크립트를 돌릴 때 덮이므로, 오래 둘 변경은 생성 스크립트에 옮깁니다.
 - `.twbx`(데이터를 묶은 패키지)는 git에 올리지 않습니다. Tableau Public에 올릴 때만 씁니다.

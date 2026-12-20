@@ -7,3 +7,5 @@ data/
 # Tableau가 남기는 백업, 임시 파일
 *.twb~
 *.tmp
+# Tableau가 비정상 종료 때 남기는 복구 파일
+~*.twbr
