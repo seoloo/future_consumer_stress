@@ -2,7 +2,7 @@
 
 ## 한 줄 요약
 
-합성 CSV를 읽는 Tableau 통합 문서(`tableau/future_consumer_stress.twb`)를 Tableau에서 손으로 끌어 만들지 않고, 파이썬 스크립트(`ops/tableau_workbook.py`)가 XML로 써 냅니다. 데이터 원본 셋, 계산 필드, 시트 12개, 대시보드 4개, 필터 동작 하나가 들어 있습니다.
+합성 CSV를 읽는 Tableau 통합 문서(`tableau/future_consumer_stress.twb`)를 Tableau에서 손으로 끌어 만들지 않고, 파이썬 스크립트(`ops/tableau_workbook.py`)가 XML로 써 냅니다. 데이터 원본 셋, 계산 필드, 시트 12개, 대시보드 5개(31번에서 '첫 화면' 추가), 필터 동작 하나가 들어 있습니다.
 
 ## 결정 기록
 

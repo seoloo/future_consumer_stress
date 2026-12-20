@@ -73,7 +73,7 @@
 
 ![전체 흐름](docs/diagrams/parts/08_target_architecture_1.png)
 
-원본은 Bronze(그대로 보관) → Silver(정제) → Gold(분석) 세 층을 거치고, 층 사이마다 건수와 금액을 맞춰 봅니다. dbt가 PostgreSQL에 silver, gold, mart를 만들고, Streamlit 대시보드는 gold를, Tableau용 CSV(`tableau/`)는 mart를 읽습니다. Airflow가 매달 돌립니다. Tableau 통합 문서는 아직 만드는 중입니다([Tableau 화면](tableau/README.md)).
+원본은 Bronze(그대로 보관) → Silver(정제) → Gold(분석) 세 층을 거치고, 층 사이마다 건수와 금액을 맞춰 봅니다. dbt가 PostgreSQL에 silver, gold, mart를 만들고, Streamlit 대시보드는 gold를, Tableau용 CSV(`tableau/`)는 mart를 읽습니다. Airflow가 매달 돌립니다. Tableau 통합 문서는 생성 스크립트로 만들고, 공개 링크는 게시 후 추가합니다([Tableau 화면](tableau/README.md)).
 
 ![메달리온 아키텍처](docs/diagrams/parts/07_medallion_1.png)
 
@@ -95,6 +95,15 @@ gold 스키마만 읽기 전용으로 읽어, 지역과 업종별 Stress와 4유
 | 지역, 업종 순위 (합성) | 한 건 자세히 (합성) |
 |---|---|
 | ![순위](docs/dashboard/02_ranking.png) | ![한 건 자세히](docs/dashboard/04_detail.png) |
+
+### Tableau 화면
+
+링크를 열면 처음 보이는 '첫 화면'입니다. 합성 데이터라 숫자에 뜻이 없습니다. 기준월과 시도를 고르면 카드와 월별 추이가 바뀌고, 아래 오른쪽은 상권 4유형 건수와 성장 상권 중 착시성장형 비율입니다. 나머지 대시보드 4개(개요, 변동 이유, 미래 소비기반, 상권 상세)는 통합 문서 안에 있습니다.
+
+![Tableau 첫 화면 (합성)](docs/dashboard/tableau_first_screen.png)
+
+- 공개 링크: 게시 후 추가
+- 만드는 방법, 계산 필드, 게시 순서: [Tableau 화면](tableau/README.md)
 
 <details>
 <summary><b>흐름도 더 보기</b>: 분석 단계, 검증, 데이터, 전략, 코드 구조, 웨어하우스, 기술 선택, 진행 과정</summary>

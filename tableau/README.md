@@ -2,6 +2,10 @@
 
 dbt `mart` 스키마를 Tableau로 보는 곳입니다. 지표 정의는 [KPI 정의서](../docs/metrics.md), 표, 열 설명은 [데이터 사전](../docs/warehouse/README.md), 이렇게 만든 이유는 [설계 기록 23](../docs/notes/23_tableau.md)에 있습니다.
 
+![첫 화면 (합성 데이터)](../docs/dashboard/tableau_first_screen.png)
+
+공개 링크: 게시 후 추가
+
 ## 1. CSV 내보내기
 
 무료 Tableau Public은 PostgreSQL에 바로 붙지 못해서, mart 표를 CSV로 내보내 씁니다. 저장소 루트에서 한 줄씩 실행합니다.
@@ -59,6 +63,7 @@ mart_kpi_monthly                  정답지. 화면 숫자를 맞춰 볼 때만 
 
 | 대시보드 (1200 × 800 고정) | 시트 |
 |---|---|
+| 첫 화면 (통합 문서를 열면 먼저 뜸) | 카드 이용금액, 카드 건당, 카드 전월 대비, 카드 60대 이상, 월별 추이, 유형별 건수, 착시성장 비율, 설명 문구, 기준월과 시도 선택 |
 | 개요 | 카드 이용금액, 카드 건당, 카드 전월 대비, 카드 60대 이상, 월별 추이 |
 | 변동 이유 | 폭포 전체, 폭포 원인 (지난달 금액을 0으로 놓고 원인만) |
 | 미래 소비기반 | 진단 산점도, 유형별 건수, 착시성장 비율 |
@@ -130,4 +135,22 @@ KPI 카드는 기준월 매개 변수로 고른 달을 식 안에서 찾습니�
 ## 6. 파일 저장
 
 - 통합 문서는 **`.twb`(텍스트, 데이터 없음)** 로 `tableau/`에 저장해 git에 올립니다. 변경 내역을 diff로 볼 수 있습니다. Tableau에서 고친 것을 저장하면 다음에 생성 스크립트를 돌릴 때 덮이므로, 오래 둘 변경은 생성 스크립트에 옮깁니다.
-- `.twbx`(데이터를 묶은 패키지)는 git에 올리지 않습니다. Tableau Public에 올릴 때만 씁니다.
+- `.twbx`(데이터를 묶은 패키지)는 git에 올리지 않습니다. Tableau Public에 올릴 때만 씁니다. 아래 7번처럼 도구로 만듭니다.
+
+## 7. Tableau Public에 게시하기
+
+게시는 로그인이 필요해서 사람이 직접 합니다. 올린 통합 문서는 누구나 데이터까지 내려받을 수 있으므로 합성 데이터만 담습니다.
+
+1. 합성 CSV를 내보내고(1번), 통합 문서를 다시 만듭니다(2번).
+2. 업로드용 패키지를 만듭니다. `.twb`와 합성 CSV 8개만 묶고, 원본 폴더를 가리키면 멈춥니다. 결과는 `tableau/dist/future_consumer_stress.twbx`(git 제외).
+
+```powershell
+.venv\Scripts\python -m future_stress.ops.tableau_package
+```
+
+3. 만든 `.twbx`를 Tableau Desktop이나 Tableau Public에서 열어 '첫 화면'이 그려지는지 봅니다. 기준월 2026-05, 서울특별시에서 11,343억 원, 19,863원, +1.37%, 14.74%가 나와야 합니다.
+4. 본인 Tableau Public 계정으로 로그인해 게시합니다. 이 PC의 Tableau 2026.3 Desktop에는 메뉴 `서버(S)` 아래에 `Tableau Public(T)` 항목이 있고, Tableau 도움말은 이 아래의 `Save to Tableau Public`(한글 이름은 화면에서 확인하지 못함)으로 저장하라고 안내합니다([Save Workbooks to Tableau Public](https://help.tableau.com/current/pro/desktop/en-gb/publish_workbooks_tableaupublic.htm)). 이 메뉴가 안 열리면 무료 Tableau Public 앱에서 `.twbx`를 열어 저장합니다(그 앱의 메뉴 이름은 확인하지 못함).
+   - Tableau Public은 라이브 연결을 받지 않아서, '추출을 써야 한다'는 안내가 뜨면 데이터 원본마다 `추출 사용`을 고릅니다(이 PC에서는 게시를 해 보지 않아 실제로 뜨는지는 확인하지 못함).
+5. 게시할 때 첫 화면 대시보드가 열리도록 합니다. 게시한 주소를 이 문서와 루트 README의 '공개 링크'에 적습니다.
+
+`.twbx`를 고쳐 쓰지 않습니다. 화면을 바꾸려면 생성 스크립트를 고쳐 `.twb`, `.twbx`를 다시 만듭니다.

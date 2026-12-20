@@ -61,6 +61,7 @@
 | 27 | [Tableau 통합 문서 생성](27_tableau_workbook.md) | .twb를 스크립트로 만듦, 데이터 원본 셋, 매개 변수, Tableau 저장본과 맞춘 XML 모양 | 사용 중 |
 | 29 | [SQL 분석 쿼리 모음](29_sql_analyses.md) | dbt analyses, ref로 스키마 고르기, LAG와 빠진 달, 정답지와 맞춰 보는 테스트, CI 단계 | 사용 중 |
 | 30 | [KPI 이상 탐지](30_kpi_anomaly.md) | 같은 달 칸끼리 비교, robust z(중앙값, MAD), 최소 금액, MAD 0, 6개월 한계, 심은 이상 테스트 | 사용 중 |
+| 31 | [Tableau Public 게시 준비](31_tableau_public_package.md) | 첫 화면 대시보드, 합성 CSV만 묶는 .twbx 도구, 축 0 포함, 게시는 사람이 직접 | 사용 중 |
 | 28 | [공개 카드 소비 데이터 조사](28_public_card_data_survey.md) | 경기도, 서울, 부산 공개 카드 데이터의 열, 기간, 지역, 이용 조건, BC카드 열과의 대응, 쓸 때 문제, 검토한 안 | 검토 후 쓰지 않음 |
 
 ## 한눈에 보는 흐름
