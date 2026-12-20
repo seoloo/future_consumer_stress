@@ -54,12 +54,12 @@
     <datasource caption="결제" inline="true" name="federated.payment" version="18.1">
       <connection class='federated'>
         <named-connections>
-          <named-connection caption="결제" name="textscan.cae2fc032e5f2689002af1005c56">
+          <named-connection caption="결제" name="textscan.e7749533c32601125e0bc325f1ba">
             <connection class="textscan" directory="data/synthetic" filename="fct_card_spending_monthly.csv" password="" server="" />
           </named-connection>
         </named-connections>
         <relation type='collection'>
-          <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="fct_card_spending_monthly.csv" table="[fct_card_spending_monthly#csv]" type="table">
+          <relation connection="textscan.e7749533c32601125e0bc325f1ba" name="fct_card_spending_monthly.csv" table="[fct_card_spending_monthly#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="integer" name="base_month" ordinal="0" />
               <column datatype="string" name="region_key" ordinal="1" />
@@ -70,20 +70,20 @@
               <column datatype="integer" name="payment_count" ordinal="6" />
             </columns>
           </relation>
-          <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_age_group.csv" table="[dim_age_group#csv]" type="table">
+          <relation connection="textscan.e7749533c32601125e0bc325f1ba" name="dim_age_group.csv" table="[dim_age_group#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="string" name="age_group" ordinal="0" />
               <column datatype="integer" name="sort_order" ordinal="1" />
               <column datatype="boolean" name="is_future_customer" ordinal="2" />
             </columns>
           </relation>
-          <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
+          <relation connection="textscan.e7749533c32601125e0bc325f1ba" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="string" name="industry_code" ordinal="0" />
               <column datatype="string" name="industry_name" ordinal="1" />
             </columns>
           </relation>
-          <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_month.csv" table="[dim_month#csv]" type="table">
+          <relation connection="textscan.e7749533c32601125e0bc325f1ba" name="dim_month.csv" table="[dim_month#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="integer" name="base_month" ordinal="0" />
               <column datatype="integer" name="year" ordinal="1" />
@@ -94,7 +94,7 @@
               <column datatype="boolean" name="is_in_analysis_window" ordinal="6" />
             </columns>
           </relation>
-          <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_region.csv" table="[dim_region#csv]" type="table">
+          <relation connection="textscan.e7749533c32601125e0bc325f1ba" name="dim_region.csv" table="[dim_region#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="string" name="region_key" ordinal="0" />
               <column datatype="string" name="province" ordinal="1" />
@@ -549,8 +549,8 @@
       <column caption="이용금액" datatype="integer" default-format="n#,##0" name="[amount_sum]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM([amount])" />
       </column>
-      <column caption="이용금액 (억 원)" datatype="real" default-format="n#,##0" name="[amount_eok]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="SUM([amount]) / 100000000" />
+      <column caption="이용금액 (억 원)" datatype="real" default-format='n#,##0"억"' name="[amount_eok]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[amount_sum] / 100000000" />
       </column>
       <column caption="이용건수" datatype="integer" default-format="n#,##0" name="[count_sum]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM([payment_count])" />
@@ -626,7 +626,7 @@
         <objects>
           <object caption="dim_age_group.csv" id="dim_age_group.csv_FF11B073412851F8A91149F17607116F">
             <properties context=''>
-              <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_age_group.csv" table="[dim_age_group#csv]" type="table">
+              <relation connection="textscan.e7749533c32601125e0bc325f1ba" name="dim_age_group.csv" table="[dim_age_group#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="string" name="age_group" ordinal="0" />
                   <column datatype="integer" name="sort_order" ordinal="1" />
@@ -637,7 +637,7 @@
           </object>
           <object caption="dim_industry.csv" id="dim_industry.csv_7FD112BD9ACB5A3894ADE28246E723BA">
             <properties context=''>
-              <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
+              <relation connection="textscan.e7749533c32601125e0bc325f1ba" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="string" name="industry_code" ordinal="0" />
                   <column datatype="string" name="industry_name" ordinal="1" />
@@ -647,7 +647,7 @@
           </object>
           <object caption="dim_month.csv" id="dim_month.csv_A83EA965A4AD5A35B77AC31A2D8D4B60">
             <properties context=''>
-              <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_month.csv" table="[dim_month#csv]" type="table">
+              <relation connection="textscan.e7749533c32601125e0bc325f1ba" name="dim_month.csv" table="[dim_month#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="integer" name="base_month" ordinal="0" />
                   <column datatype="integer" name="year" ordinal="1" />
@@ -662,7 +662,7 @@
           </object>
           <object caption="dim_region.csv" id="dim_region.csv_3067016A764252148950070C33A9A2A3">
             <properties context=''>
-              <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_region.csv" table="[dim_region#csv]" type="table">
+              <relation connection="textscan.e7749533c32601125e0bc325f1ba" name="dim_region.csv" table="[dim_region#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="string" name="region_key" ordinal="0" />
                   <column datatype="string" name="province" ordinal="1" />
@@ -676,7 +676,7 @@
           </object>
           <object caption="fct_card_spending_monthly.csv" id="fct_card_spending_monthly.csv_BDF5178FDF3E50919275319EE990C01E">
             <properties context=''>
-              <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="fct_card_spending_monthly.csv" table="[fct_card_spending_monthly#csv]" type="table">
+              <relation connection="textscan.e7749533c32601125e0bc325f1ba" name="fct_card_spending_monthly.csv" table="[fct_card_spending_monthly#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="integer" name="base_month" ordinal="0" />
                   <column datatype="string" name="region_key" ordinal="1" />
@@ -729,12 +729,12 @@
     <datasource caption="진단" inline="true" name="federated.diagnosis" version="18.1">
       <connection class='federated'>
         <named-connections>
-          <named-connection caption="진단" name="textscan.c7fd57d0d3e628b3ba7690906517">
+          <named-connection caption="진단" name="textscan.d3f5c63b69865fd368ed12cdba89">
             <connection class="textscan" directory="data/synthetic" filename="fct_market_diagnosis.csv" password="" server="" />
           </named-connection>
         </named-connections>
         <relation type='collection'>
-          <relation connection="textscan.c7fd57d0d3e628b3ba7690906517" name="fct_market_diagnosis.csv" table="[fct_market_diagnosis#csv]" type="table">
+          <relation connection="textscan.d3f5c63b69865fd368ed12cdba89" name="fct_market_diagnosis.csv" table="[fct_market_diagnosis#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="string" name="analysis_area_key" ordinal="0" />
               <column datatype="string" name="industry_code" ordinal="1" />
@@ -754,7 +754,7 @@
               <column datatype="string" name="strategy" ordinal="15" />
             </columns>
           </relation>
-          <relation connection="textscan.c7fd57d0d3e628b3ba7690906517" name="dim_analysis_area.csv" table="[dim_analysis_area#csv]" type="table">
+          <relation connection="textscan.d3f5c63b69865fd368ed12cdba89" name="dim_analysis_area.csv" table="[dim_analysis_area#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="string" name="analysis_area_key" ordinal="0" />
               <column datatype="string" name="province" ordinal="1" />
@@ -762,7 +762,7 @@
               <column datatype="boolean" name="has_future_stress" ordinal="3" />
             </columns>
           </relation>
-          <relation connection="textscan.c7fd57d0d3e628b3ba7690906517" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
+          <relation connection="textscan.d3f5c63b69865fd368ed12cdba89" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="string" name="industry_code" ordinal="0" />
               <column datatype="string" name="industry_name" ordinal="1" />
@@ -1141,7 +1141,7 @@
         <calculation class="tableau" formula="SUM(IF [market_type] = '착시성장형' THEN 1 ELSE 0 END) / SUM(IF [is_growing] THEN 1 ELSE 0 END)" />
       </column>
       <column caption="상권 이름" datatype="string" name="[area_name]" role="dimension" type="nominal">
-        <calculation class="tableau" formula="[analysis_area_key] + ' ' + [industry_name]" />
+        <calculation class="tableau" formula="LEFT([province], 2) + ' ' + [analysis_area] + ' ' + [industry_name]" />
       </column>
       <column-instance column="[market_type]" derivation="None" name="[none:market_type:nk]" pivot="key" type="nominal" />
       <style>
@@ -1166,7 +1166,7 @@
         <objects>
           <object caption="dim_analysis_area.csv" id="dim_analysis_area.csv_EEF6C26ABFF356E5A548344F4209B85B">
             <properties context=''>
-              <relation connection="textscan.c7fd57d0d3e628b3ba7690906517" name="dim_analysis_area.csv" table="[dim_analysis_area#csv]" type="table">
+              <relation connection="textscan.d3f5c63b69865fd368ed12cdba89" name="dim_analysis_area.csv" table="[dim_analysis_area#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="string" name="analysis_area_key" ordinal="0" />
                   <column datatype="string" name="province" ordinal="1" />
@@ -1178,7 +1178,7 @@
           </object>
           <object caption="dim_industry.csv" id="dim_industry.csv_7FD112BD9ACB5A3894ADE28246E723BA">
             <properties context=''>
-              <relation connection="textscan.c7fd57d0d3e628b3ba7690906517" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
+              <relation connection="textscan.d3f5c63b69865fd368ed12cdba89" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="string" name="industry_code" ordinal="0" />
                   <column datatype="string" name="industry_name" ordinal="1" />
@@ -1188,7 +1188,7 @@
           </object>
           <object caption="fct_market_diagnosis.csv" id="fct_market_diagnosis.csv_619C49FFA6D258819055A512A00CD7C1">
             <properties context=''>
-              <relation connection="textscan.c7fd57d0d3e628b3ba7690906517" name="fct_market_diagnosis.csv" table="[fct_market_diagnosis#csv]" type="table">
+              <relation connection="textscan.d3f5c63b69865fd368ed12cdba89" name="fct_market_diagnosis.csv" table="[fct_market_diagnosis#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="string" name="analysis_area_key" ordinal="0" />
                   <column datatype="string" name="industry_code" ordinal="1" />
@@ -1234,11 +1234,11 @@
     <datasource caption="폭포" inline="true" name="federated.waterfall" version="18.1">
       <connection class='federated'>
         <named-connections>
-          <named-connection caption="폭포" name="textscan.48527f82ef5a3584d57accb1d648">
+          <named-connection caption="폭포" name="textscan.89044968be429247fc51be70fe44">
             <connection class="textscan" directory="data/synthetic" filename="change_waterfall.csv" password="" server="" />
           </named-connection>
         </named-connections>
-        <relation connection="textscan.48527f82ef5a3584d57accb1d648" name="change_waterfall.csv" table="[change_waterfall#csv]" type="table">
+        <relation connection="textscan.89044968be429247fc51be70fe44" name="change_waterfall.csv" table="[change_waterfall#csv]" type="table">
           <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
             <column datatype="integer" name="base_month" ordinal="0" />
             <column datatype="string" name="province" ordinal="1" />
@@ -1376,8 +1376,14 @@
       <column caption="늘림" datatype="boolean" name="[wf_up]" role="dimension" type="nominal">
         <calculation class="tableau" formula="SUM([value]) &gt; 0" />
       </column>
-      <column caption="지난달 대비 누적" datatype="real" default-format="n#,##0" name="[wf_rel_start]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="SUM([bar_start]) - MIN({ FIXED [base_month], [province] : SUM(IF [step_order] = 1 THEN [value] END) })" />
+      <column caption="지난달 대비 누적" datatype="real" default-format='n+#,##0.0"억";-#,##0.0"억";0"억"' name="[wf_rel_start]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="(SUM([bar_start]) - MIN({ FIXED [base_month], [province] : SUM(IF [step_order] = 1 THEN [value] END) })) / 100000000" />
+      </column>
+      <column caption="막대 시작 (억 원)" datatype="real" default-format='n#,##0"억"' name="[wf_start_eok]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([bar_start]) / 100000000" />
+      </column>
+      <column caption="변화 (억 원)" datatype="real" default-format='n+#,##0.0"억";-#,##0.0"억";0"억"' name="[wf_value_eok]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([value]) / 100000000" />
       </column>
       <column caption="원인 단계" datatype="boolean" name="[wf_cause]" role="dimension" type="nominal">
         <calculation class="tableau" formula="[step_order] &gt;= 2 AND [step_order] &lt;= 4" />
@@ -1399,7 +1405,7 @@
         <objects>
           <object caption="change_waterfall.csv" id="change_waterfall.csv_5E2E8E49F9EE5AE8A6CD552E4C5C6569">
             <properties context=''>
-              <relation connection="textscan.48527f82ef5a3584d57accb1d648" name="change_waterfall.csv" table="[change_waterfall#csv]" type="table">
+              <relation connection="textscan.89044968be429247fc51be70fe44" name="change_waterfall.csv" table="[change_waterfall#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="integer" name="base_month" ordinal="0" />
                   <column datatype="string" name="province" ordinal="1" />
@@ -1906,8 +1912,8 @@
           </datasource-dependencies>
           <datasource-dependencies datasource="federated.payment">
             <column datatype="integer" default-format="n#,##0" name="[amount]" role="measure" type="quantitative" />
-            <column caption="이용금액 (억 원)" datatype="real" default-format="n#,##0" name="[amount_eok]" role="measure" type="quantitative">
-              <calculation class="tableau" formula="SUM([amount]) / 100000000" />
+            <column caption="이용금액 (억 원)" datatype="real" default-format='n#,##0"억"' name="[amount_eok]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="[amount_sum] / 100000000" />
             </column>
             <column caption="이용금액" datatype="integer" default-format="n#,##0" name="[amount_sum]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM([amount])" />
@@ -2022,12 +2028,18 @@
             <column caption="선택 월과 시도" datatype="boolean" name="[wf_pick]" role="dimension" type="nominal">
               <calculation class="tableau" formula="[base_month] = [Parameters].[Parameter 1] AND [province] = [Parameters].[Parameter 2]" />
             </column>
+            <column caption="막대 시작 (억 원)" datatype="real" default-format='n#,##0"억"' name="[wf_start_eok]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([bar_start]) / 100000000" />
+            </column>
             <column caption="늘림" datatype="boolean" name="[wf_up]" role="dimension" type="nominal">
               <calculation class="tableau" formula="SUM([value]) &gt; 0" />
             </column>
-            <column-instance column="[bar_start]" derivation="Sum" name="[sum:bar_start:qk]" pivot="key" type="quantitative" />
+            <column caption="변화 (억 원)" datatype="real" default-format='n+#,##0.0"억";-#,##0.0"억";0"억"' name="[wf_value_eok]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([value]) / 100000000" />
+            </column>
+            <column-instance column="[wf_start_eok]" derivation="User" name="[usr:wf_start_eok:qk]" pivot="key" type="quantitative" />
             <column-instance column="[step_label]" derivation="None" name="[none:step_label:nk]" pivot="key" type="nominal" />
-            <column-instance column="[value]" derivation="Sum" name="[sum:value:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[wf_value_eok]" derivation="User" name="[usr:wf_value_eok:qk]" pivot="key" type="quantitative" />
             <column-instance column="[wf_up]" derivation="User" name="[usr:wf_up:nk]" pivot="key" type="nominal" />
             <column-instance column="[wf_pick]" derivation="None" name="[none:wf_pick:nk]" pivot="key" type="nominal" />
             <column-instance column="[step_order]" derivation="Min" name="[min:step_order:qk]" pivot="key" type="quantitative" />
@@ -2050,9 +2062,9 @@
             </view>
             <mark class="GanttBar" />
             <encodings>
-              <size column="[federated.waterfall].[sum:value:qk]" />
+              <size column="[federated.waterfall].[usr:wf_value_eok:qk]" />
               <color column="[federated.waterfall].[usr:wf_up:nk]" />
-              <text column="[federated.waterfall].[sum:value:qk]" />
+              <text column="[federated.waterfall].[usr:wf_value_eok:qk]" />
             </encodings>
             <style>
               <style-rule element='mark'>
@@ -2062,7 +2074,7 @@
             </style>
           </pane>
         </panes>
-        <rows>[federated.waterfall].[sum:bar_start:qk]</rows>
+        <rows>[federated.waterfall].[usr:wf_start_eok:qk]</rows>
         <cols>[federated.waterfall].[none:step_label:nk]</cols>
       </table>
       <simple-id uuid='{1F985A3F-7AB2-5096-AF1C-B36ED5CF6A7D}' />
@@ -2129,15 +2141,18 @@
             <column caption="선택 월과 시도" datatype="boolean" name="[wf_pick]" role="dimension" type="nominal">
               <calculation class="tableau" formula="[base_month] = [Parameters].[Parameter 1] AND [province] = [Parameters].[Parameter 2]" />
             </column>
-            <column caption="지난달 대비 누적" datatype="real" default-format="n#,##0" name="[wf_rel_start]" role="measure" type="quantitative">
-              <calculation class="tableau" formula="SUM([bar_start]) - MIN({ FIXED [base_month], [province] : SUM(IF [step_order] = 1 THEN [value] END) })" />
+            <column caption="지난달 대비 누적" datatype="real" default-format='n+#,##0.0"억";-#,##0.0"억";0"억"' name="[wf_rel_start]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="(SUM([bar_start]) - MIN({ FIXED [base_month], [province] : SUM(IF [step_order] = 1 THEN [value] END) })) / 100000000" />
             </column>
             <column caption="늘림" datatype="boolean" name="[wf_up]" role="dimension" type="nominal">
               <calculation class="tableau" formula="SUM([value]) &gt; 0" />
             </column>
+            <column caption="변화 (억 원)" datatype="real" default-format='n+#,##0.0"억";-#,##0.0"억";0"억"' name="[wf_value_eok]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([value]) / 100000000" />
+            </column>
             <column-instance column="[wf_rel_start]" derivation="User" name="[usr:wf_rel_start:qk]" pivot="key" type="quantitative" />
             <column-instance column="[step_label]" derivation="None" name="[none:step_label:nk]" pivot="key" type="nominal" />
-            <column-instance column="[value]" derivation="Sum" name="[sum:value:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[wf_value_eok]" derivation="User" name="[usr:wf_value_eok:qk]" pivot="key" type="quantitative" />
             <column-instance column="[wf_up]" derivation="User" name="[usr:wf_up:nk]" pivot="key" type="nominal" />
             <column-instance column="[wf_pick]" derivation="None" name="[none:wf_pick:nk]" pivot="key" type="nominal" />
             <column-instance column="[wf_cause]" derivation="None" name="[none:wf_cause:nk]" pivot="key" type="nominal" />
@@ -2165,9 +2180,9 @@
             </view>
             <mark class="GanttBar" />
             <encodings>
-              <size column="[federated.waterfall].[sum:value:qk]" />
+              <size column="[federated.waterfall].[usr:wf_value_eok:qk]" />
               <color column="[federated.waterfall].[usr:wf_up:nk]" />
-              <text column="[federated.waterfall].[sum:value:qk]" />
+              <text column="[federated.waterfall].[usr:wf_value_eok:qk]" />
             </encodings>
             <style>
               <style-rule element='mark'>
@@ -2196,9 +2211,10 @@
             <datasource caption="진단" name="federated.diagnosis" />
           </datasources>
           <datasource-dependencies datasource="federated.diagnosis">
+            <column datatype="string" name="[analysis_area]" role="dimension" type="nominal" />
             <column caption="상권" datatype="string" name="[analysis_area_key]" role="dimension" type="nominal" />
             <column caption="상권 이름" datatype="string" name="[area_name]" role="dimension" type="nominal">
-              <calculation class="tableau" formula="[analysis_area_key] + ' ' + [industry_name]" />
+              <calculation class="tableau" formula="LEFT([province], 2) + ' ' + [analysis_area] + ' ' + [industry_name]" />
             </column>
             <column caption="월평균 증감률 (%)" datatype="real" default-format="n#,##0.0" name="[avg_monthly_change]" role="measure" type="quantitative" />
             <column datatype="string" name="[industry_code]" role="dimension" type="nominal" />
@@ -2206,6 +2222,7 @@
             <column datatype="boolean" name="[is_analysis_target]" role="dimension" type="nominal" />
             <column caption="주 연령대" datatype="string" name="[main_age_group]" role="dimension" type="nominal" />
             <column caption="상권 유형" datatype="string" name="[market_type]" role="dimension" type="nominal" />
+            <column caption="시도" datatype="string" name="[province]" role="dimension" type="nominal" />
             <column caption="전략" datatype="string" name="[strategy]" role="dimension" type="nominal" />
             <column caption="Future Stress 2040" datatype="real" default-format="n#,##0.0" name="[stress_2040]" role="measure" type="quantitative" />
             <column-instance column="[stress_2040]" derivation="Sum" name="[sum:stress_2040:qk]" pivot="key" type="quantitative" />
@@ -2437,15 +2454,16 @@
             <datasource caption="진단" name="federated.diagnosis" />
           </datasources>
           <datasource-dependencies datasource="federated.diagnosis">
-            <column caption="상권" datatype="string" name="[analysis_area_key]" role="dimension" type="nominal" />
+            <column datatype="string" name="[analysis_area]" role="dimension" type="nominal" />
             <column caption="상권 이름" datatype="string" name="[area_name]" role="dimension" type="nominal">
-              <calculation class="tableau" formula="[analysis_area_key] + ' ' + [industry_name]" />
+              <calculation class="tableau" formula="LEFT([province], 2) + ' ' + [analysis_area] + ' ' + [industry_name]" />
             </column>
             <column caption="월평균 증감률 (%)" datatype="real" default-format="n#,##0.0" name="[avg_monthly_change]" role="measure" type="quantitative" />
             <column caption="업종" datatype="string" name="[industry_name]" role="dimension" type="nominal" />
             <column datatype="boolean" name="[is_analysis_target]" role="dimension" type="nominal" />
             <column caption="주 연령대" datatype="string" name="[main_age_group]" role="dimension" type="nominal" />
             <column caption="상권 유형" datatype="string" name="[market_type]" role="dimension" type="nominal" />
+            <column caption="시도" datatype="string" name="[province]" role="dimension" type="nominal" />
             <column caption="전략" datatype="string" name="[strategy]" role="dimension" type="nominal" />
             <column caption="Future Stress 2040" datatype="real" default-format="n#,##0.0" name="[stress_2040]" role="measure" type="quantitative" />
             <column-instance column="[area_name]" derivation="None" name="[none:area_name:nk]" pivot="key" type="nominal" />
@@ -2465,6 +2483,9 @@
           <aggregation value='true' />
         </view>
         <style>
+          <style-rule element='header'>
+            <format attr="width" field="[federated.diagnosis].[none:area_name:nk]" value="150" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option='selection-relaxation-allow'>
@@ -2478,9 +2499,9 @@
             </encodings>
             <customized-label>
               <formatted-text>
-                <run >Stress 2040 </run>
+                <run >Stress </run>
                 <run bold="true"><![CDATA[<[federated.diagnosis].[sum:stress_2040:qk]>]]></run>
-                <run >   월평균 증감률 </run>
+                <run >  월평균 </run>
                 <run bold="true"><![CDATA[<[federated.diagnosis].[sum:avg_monthly_change:qk]>]]></run>
                 <run >%</run>
               </formatted-text>

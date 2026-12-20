@@ -83,6 +83,9 @@ FMT_WON = "n#,##0"
 FMT_PCT2 = "p0.00%"
 FMT_PCT1 = "p0.0%"
 FMT_SIGNED_PCT2 = "p+0.00%;-0.00%;0.00%"
+EOK = 100000000  # 1억. 원 단위 축은 숫자가 13자리라 읽기 어려워 억 원으로 나눠 그린다
+FMT_EOK = 'n#,##0"억"'
+FMT_SIGNED_EOK = 'n+#,##0.0"억";-#,##0.0"억";0"억"'
 
 
 @dataclass
@@ -133,7 +136,7 @@ PAY = Source(
            "dim_age_group": "age_group"},
     calcs=[
         Calc("amount_sum", "이용금액", "SUM([amount])", "integer", fmt=FMT_WON),
-        Calc("amount_eok", "이용금액 (억 원)", "SUM([amount]) / 100000000", "real", fmt=FMT_WON),
+        Calc("amount_eok", "이용금액 (억 원)", f"[amount_sum] / {EOK}", "real", fmt=FMT_EOK),
         Calc("count_sum", "이용건수", "SUM([payment_count])", "integer", fmt=FMT_WON),
         Calc("per_payment", "건당 이용금액", "SUM([amount]) / SUM([payment_count])", "real", fmt=FMT_WON),
         Calc("share_60_plus", "60대 이상 비중",
@@ -179,7 +182,10 @@ DIAG = Source(
         Calc("illusion_ratio", "착시성장 비율",
              "SUM(IF [market_type] = '착시성장형' THEN 1 ELSE 0 END) / SUM(IF [is_growing] THEN 1 ELSE 0 END)",
              "real", fmt=FMT_PCT1),
-        Calc("area_name", "상권 이름", "[analysis_area_key] + ' ' + [industry_name]", "string",
+        # 표 칸에서 잘리지 않게 시도는 앞 두 글자만 (서울특별시 → 서울). 서울, 부산 모두 중구가 있어 시도는 남김
+        Calc("area_name", "상권 이름",
+             "LEFT([province], 2) + ' ' + [analysis_area] + ' ' + [industry_name]",
+             "string",
              role="dimension", type="nominal"),
     ],
 )
@@ -194,8 +200,11 @@ WATERFALL = Source(
         Calc("wf_up", "늘림", "SUM([value]) > 0", "boolean", role="dimension", type="nominal"),
         # 원인만 볼 때 축이 0부터 시작하면 막대가 보이지 않으므로, 지난달 금액을 빼서 0 근처에서 그린다
         Calc("wf_rel_start", "지난달 대비 누적",
-             "SUM([bar_start]) - MIN({ FIXED [base_month], [province] : SUM(IF [step_order] = 1 THEN [value] END) })",
-             "real", fmt=FMT_WON),
+             f"(SUM([bar_start]) - MIN({{ FIXED [base_month], [province] : SUM(IF [step_order] = 1 THEN [value] END) }})) / {EOK}",
+             "real", fmt=FMT_SIGNED_EOK),
+        # 막대 길이(크기)는 축과 같은 단위여야 하므로 시작점, 길이 모두 억 원으로 나눈다
+        Calc("wf_start_eok", "막대 시작 (억 원)", f"SUM([bar_start]) / {EOK}", "real", fmt=FMT_EOK),
+        Calc("wf_value_eok", "변화 (억 원)", f"SUM([value]) / {EOK}", "real", fmt=FMT_SIGNED_EOK),
         Calc("wf_cause", "원인 단계", "[step_order] >= 2 AND [step_order] <= 4", "boolean", role="dimension",
              type="nominal"),
     ],
@@ -459,6 +468,7 @@ class Sheet:
     sorts: list[tuple[str, str, str]] = field(default_factory=list)  # (정렬할 인스턴스, 방향, 기준 인스턴스)
     label: list[tuple[str, dict]] | None = None  # 맞춤 레이블 (글자 또는 인스턴스, 글꼴 속성)
     show_labels: bool = False
+    widths: dict[str, int] = field(default_factory=dict)  # 행 머리글 인스턴스 → 칸 너비(px). 이름이 잘릴 때
     colors: dict[str, dict[str, str]] = field(default_factory=dict)  # 인스턴스 → 값 → 색
     zoom_rows: list[str] = field(default_factory=list)  # 세로축을 0부터 시작하지 않고 값 범위에 맞출 인스턴스
 
@@ -554,6 +564,10 @@ def sheet_xml(s: Sheet) -> str:
         lines += [f"            <encoding {attrs(attr='space', **{'class': '0'}, domain_expand='false', field=q(r), field_type='quantitative', scope='rows', type='space')} />"
                   for r in s.zoom_rows]
         lines.append("          </style-rule>")
+    if s.widths:
+        lines.append("          <style-rule element='header'>")
+        lines += [f"            <format {attrs(attr='width', field=q(sp), value=str(px))} />" for sp, px in s.widths.items()]
+        lines.append("          </style-rule>")
     lines += ["        </style>", "        <panes>", "          <pane selection-relaxation-option='selection-relaxation-allow'>",
               "            <view>", "              <breakdown value='auto' />", "            </view>",
               f"            <mark {attrs(**{'class': s.mark})} />"]
@@ -601,13 +615,13 @@ SHEETS = [
           cols=["tmn:month_start_date"], rows=["usr:amount_eok"], zoom_rows=["usr:amount_eok"],
           encodings=[("tooltip", "usr:mom_trend")], filters=["none:province_pick"], show_labels=True),
     Sheet(name="폭포 전체", src=WATERFALL, title="전월 대비 변화 (전체)", mark="GanttBar",
-          cols=["none:step_label"], rows=["sum:bar_start"],
-          encodings=[("size", "sum:value"), ("color", "usr:wf_up"), ("text", "sum:value")],
+          cols=["none:step_label"], rows=["usr:wf_start_eok"],
+          encodings=[("size", "usr:wf_value_eok"), ("color", "usr:wf_up"), ("text", "usr:wf_value_eok")],
           filters=["none:wf_pick"], sorts=[("none:step_label", "ASC", "min:step_order")], show_labels=True,
           colors={"usr:wf_up": {"true": "#3f6fb5", "false": "#d1495b"}}),
     Sheet(name="폭포 원인", src=WATERFALL, title="전월 대비 변화 (원인만)", mark="GanttBar",
           cols=["none:step_label"], rows=["usr:wf_rel_start"],
-          encodings=[("size", "sum:value"), ("color", "usr:wf_up"), ("text", "sum:value")],
+          encodings=[("size", "usr:wf_value_eok"), ("color", "usr:wf_up"), ("text", "usr:wf_value_eok")],
           filters=["none:wf_pick", "none:wf_cause"], sorts=[("none:step_label", "ASC", "min:step_order")],
           show_labels=True, colors={"usr:wf_up": {"true": "#3f6fb5", "false": "#d1495b"}}),
     Sheet(name="진단 산점도", src=DIAG, title="성장률과 Future Stress 2040", mark="Circle",
@@ -631,9 +645,9 @@ SHEETS = [
           colors={"none:is_future_customer": {"true": "#d1495b", "false": "#b5b5b5"}}),
     Sheet(name="상권 정보", src=DIAG, title="선택한 상권", mark="Text",
           rows=["none:area_name", "none:market_type", "none:strategy", "none:main_age_group"],
-          filters=["none:is_analysis_target"],
+          filters=["none:is_analysis_target"], widths={"none:area_name": 150},
           encodings=[("text", "sum:stress_2040"), ("text", "sum:avg_monthly_change")],
-          label=[("Stress 2040 ", {}), ("sum:stress_2040", {"bold": "true"}), ("   월평균 증감률 ", {}),
+          label=[("Stress ", {}), ("sum:stress_2040", {"bold": "true"}), ("  월평균 ", {}),
                  ("sum:avg_monthly_change", {"bold": "true"}), ("%", {})]),
 ]
 
