@@ -133,6 +133,7 @@ PAY = Source(
            "dim_age_group": "age_group"},
     calcs=[
         Calc("amount_sum", "이용금액", "SUM([amount])", "integer", fmt=FMT_WON),
+        Calc("amount_eok", "이용금액 (억 원)", "SUM([amount]) / 100000000", "real", fmt=FMT_WON),
         Calc("count_sum", "이용건수", "SUM([payment_count])", "integer", fmt=FMT_WON),
         Calc("per_payment", "건당 이용금액", "SUM([amount]) / SUM([payment_count])", "real", fmt=FMT_WON),
         Calc("share_60_plus", "60대 이상 비중",
@@ -459,6 +460,7 @@ class Sheet:
     label: list[tuple[str, dict]] | None = None  # 맞춤 레이블 (글자 또는 인스턴스, 글꼴 속성)
     show_labels: bool = False
     colors: dict[str, dict[str, str]] = field(default_factory=dict)  # 인스턴스 → 값 → 색
+    zoom_rows: list[str] = field(default_factory=list)  # 세로축을 0부터 시작하지 않고 값 범위에 맞출 인스턴스
 
 
 def inst(src: Source, spec: str) -> tuple[str, str, str, str]:
@@ -547,6 +549,11 @@ def sheet_xml(s: Sheet) -> str:
         lines += [f"            <column>{escape(q(f))}</column>" for f in s.filters]
         lines.append("          </slices>")
     lines += ["          <aggregation value='true' />", "        </view>", "        <style>"]
+    if s.zoom_rows:  # '0 포함'을 끈 축. Tableau가 저장하는 모양(domain-expand='false')을 따름
+        lines.append("          <style-rule element='axis'>")
+        lines += [f"            <encoding {attrs(attr='space', **{'class': '0'}, domain_expand='false', field=q(r), field_type='quantitative', scope='rows', type='space')} />"
+                  for r in s.zoom_rows]
+        lines.append("          </style-rule>")
     lines += ["        </style>", "        <panes>", "          <pane selection-relaxation-option='selection-relaxation-allow'>",
               "            <view>", "              <breakdown value='auto' />", "            </view>",
               f"            <mark {attrs(**{'class': s.mark})} />"]
@@ -591,7 +598,7 @@ SHEETS = [
          colors={"usr:sel_mom_up": {"true": "#3f6fb5", "false": "#d1495b"}}),
     card("카드 60대 이상", "60대 이상 비중", "usr:sel_share_60_plus"),
     Sheet(name="월별 추이", src=PAY, title="월별 이용금액", mark="Line",
-          cols=["tmn:month_start_date"], rows=["usr:amount_sum"],
+          cols=["tmn:month_start_date"], rows=["usr:amount_eok"], zoom_rows=["usr:amount_eok"],
           encodings=[("tooltip", "usr:mom_trend")], filters=["none:province_pick"], show_labels=True),
     Sheet(name="폭포 전체", src=WATERFALL, title="전월 대비 변화 (전체)", mark="GanttBar",
           cols=["none:step_label"], rows=["sum:bar_start"],
@@ -633,9 +640,21 @@ SHEETS = [
 
 # ---------------------------------------------------------------------------
 # 대시보드 (고정 1200 × 800). 줄마다 (높이 비율, [(내용, 너비 비율)])
-# 내용: 시트 이름, 'param:기준월', 'param:시도', 'text:문장'
+# 내용: 시트 이름, 'param:기준월', 'param:시도', 'text:제목 문장', 'note:설명 문장',
+#       또는 [(내용, 높이 비율), …] 목록(칸 안에서 위아래로 쌓음)
 # ---------------------------------------------------------------------------
 DASHBOARDS = {
+    # 링크를 연 사람이 처음 보는 화면. 제목, 읽는 법, 핵심 지표 넷, 월별 추이, 상권 유형을 한 장에 담음.
+    # 첫 항목이라 통합 문서를 열면 이 화면이 먼저 뜬다
+    "첫 화면": [
+        (7, [("text:미래 소비기반 진단: 카드 소비 6개월 (합성 데이터)", 60), ("param:Parameter 1", 20),
+             ("param:Parameter 2", 20)]),
+        (9, [("note:실제 카드 데이터가 아니라 같은 구조로 만든 합성 데이터입니다. 위에서 기준월과 시도를 고르면 "
+              "카드 숫자와 월별 추이가 바뀝니다. 60대 이상은 2040년에도 인구가 늘어나는 연령대(미래 고객)입니다. "
+              "아래 오른쪽은 서울, 부산, 경기 상권을 네 유형으로 나눈 결과입니다.", 100)]),
+        (17, [("카드 이용금액", 25), ("카드 건당", 25), ("카드 전월 대비", 25), ("카드 60대 이상", 25)]),
+        (67, [("월별 추이", 55), ([("유형별 건수", 62), ("착시성장 비율", 38)], 45)]),
+    ],
     "개요": [
         (8, [("text:이번 달 숫자는? (합성 데이터)", 60), ("param:Parameter 1", 20), ("param:Parameter 2", 20)]),
         (22, [("카드 이용금액", 25), ("카드 건당", 25), ("카드 전월 대비", 25), ("카드 60대 이상", 25)]),
@@ -673,6 +692,10 @@ class Zones:
             return [f"{indent}<zone {attrs(**box, type_v2='text')}>", f"{indent}  <formatted-text>",
                     f"{indent}    <run fontsize='15' bold='true'>{escape(content[5:])}</run>",
                     f"{indent}  </formatted-text>", f"{indent}</zone>"]
+        if content.startswith("note:"):  # 설명 문장. 제목보다 작고 굵지 않게
+            return [f"{indent}<zone {attrs(**box, type_v2='text')}>", f"{indent}  <formatted-text>",
+                    f"{indent}    <run fontsize='11'>{escape(content[5:])}</run>",
+                    f"{indent}  </formatted-text>", f"{indent}</zone>"]
         if content.startswith("param:"):
             return [f"{indent}<zone {attrs(**box, mode='compact', param=f'[Parameters].[{content[6:]}]', type_v2='paramctrl')} />"]
         return [f"{indent}<zone {attrs(**box, name=content)}>",
@@ -704,7 +727,9 @@ def dashboard_xml(name: str, layout) -> str:
         x = 0
         for content, width in items:
             w = 100000 * width // 100
-            if name == "상권 상세" and content == "상권 정보":
+            if isinstance(content, list):
+                lines += z.column(content, x, y, w, h, "              ")
+            elif name == "상권 상세" and content == "상권 정보":
                 lines += z.column(DETAIL_RIGHT, x, y, w, h, "              ")
             else:
                 lines += z.leaf(content, x, y, w, h, "              ")

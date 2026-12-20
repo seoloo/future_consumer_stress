@@ -54,12 +54,12 @@
     <datasource caption="결제" inline="true" name="federated.payment" version="18.1">
       <connection class='federated'>
         <named-connections>
-          <named-connection caption="결제" name="textscan.3a773575d72a7ddcb95b99a6349f">
+          <named-connection caption="결제" name="textscan.cae2fc032e5f2689002af1005c56">
             <connection class="textscan" directory="data/synthetic" filename="fct_card_spending_monthly.csv" password="" server="" />
           </named-connection>
         </named-connections>
         <relation type='collection'>
-          <relation connection="textscan.3a773575d72a7ddcb95b99a6349f" name="fct_card_spending_monthly.csv" table="[fct_card_spending_monthly#csv]" type="table">
+          <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="fct_card_spending_monthly.csv" table="[fct_card_spending_monthly#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="integer" name="base_month" ordinal="0" />
               <column datatype="string" name="region_key" ordinal="1" />
@@ -70,20 +70,20 @@
               <column datatype="integer" name="payment_count" ordinal="6" />
             </columns>
           </relation>
-          <relation connection="textscan.3a773575d72a7ddcb95b99a6349f" name="dim_age_group.csv" table="[dim_age_group#csv]" type="table">
+          <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_age_group.csv" table="[dim_age_group#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="string" name="age_group" ordinal="0" />
               <column datatype="integer" name="sort_order" ordinal="1" />
               <column datatype="boolean" name="is_future_customer" ordinal="2" />
             </columns>
           </relation>
-          <relation connection="textscan.3a773575d72a7ddcb95b99a6349f" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
+          <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="string" name="industry_code" ordinal="0" />
               <column datatype="string" name="industry_name" ordinal="1" />
             </columns>
           </relation>
-          <relation connection="textscan.3a773575d72a7ddcb95b99a6349f" name="dim_month.csv" table="[dim_month#csv]" type="table">
+          <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_month.csv" table="[dim_month#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="integer" name="base_month" ordinal="0" />
               <column datatype="integer" name="year" ordinal="1" />
@@ -94,7 +94,7 @@
               <column datatype="boolean" name="is_in_analysis_window" ordinal="6" />
             </columns>
           </relation>
-          <relation connection="textscan.3a773575d72a7ddcb95b99a6349f" name="dim_region.csv" table="[dim_region#csv]" type="table">
+          <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_region.csv" table="[dim_region#csv]" type="table">
             <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
               <column datatype="string" name="region_key" ordinal="0" />
               <column datatype="string" name="province" ordinal="1" />
@@ -549,6 +549,9 @@
       <column caption="이용금액" datatype="integer" default-format="n#,##0" name="[amount_sum]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM([amount])" />
       </column>
+      <column caption="이용금액 (억 원)" datatype="real" default-format="n#,##0" name="[amount_eok]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([amount]) / 100000000" />
+      </column>
       <column caption="이용건수" datatype="integer" default-format="n#,##0" name="[count_sum]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM([payment_count])" />
       </column>
@@ -623,7 +626,7 @@
         <objects>
           <object caption="dim_age_group.csv" id="dim_age_group.csv_FF11B073412851F8A91149F17607116F">
             <properties context=''>
-              <relation connection="textscan.3a773575d72a7ddcb95b99a6349f" name="dim_age_group.csv" table="[dim_age_group#csv]" type="table">
+              <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_age_group.csv" table="[dim_age_group#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="string" name="age_group" ordinal="0" />
                   <column datatype="integer" name="sort_order" ordinal="1" />
@@ -634,7 +637,7 @@
           </object>
           <object caption="dim_industry.csv" id="dim_industry.csv_7FD112BD9ACB5A3894ADE28246E723BA">
             <properties context=''>
-              <relation connection="textscan.3a773575d72a7ddcb95b99a6349f" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
+              <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_industry.csv" table="[dim_industry#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="string" name="industry_code" ordinal="0" />
                   <column datatype="string" name="industry_name" ordinal="1" />
@@ -644,7 +647,7 @@
           </object>
           <object caption="dim_month.csv" id="dim_month.csv_A83EA965A4AD5A35B77AC31A2D8D4B60">
             <properties context=''>
-              <relation connection="textscan.3a773575d72a7ddcb95b99a6349f" name="dim_month.csv" table="[dim_month#csv]" type="table">
+              <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_month.csv" table="[dim_month#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="integer" name="base_month" ordinal="0" />
                   <column datatype="integer" name="year" ordinal="1" />
@@ -659,7 +662,7 @@
           </object>
           <object caption="dim_region.csv" id="dim_region.csv_3067016A764252148950070C33A9A2A3">
             <properties context=''>
-              <relation connection="textscan.3a773575d72a7ddcb95b99a6349f" name="dim_region.csv" table="[dim_region#csv]" type="table">
+              <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="dim_region.csv" table="[dim_region#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="string" name="region_key" ordinal="0" />
                   <column datatype="string" name="province" ordinal="1" />
@@ -673,7 +676,7 @@
           </object>
           <object caption="fct_card_spending_monthly.csv" id="fct_card_spending_monthly.csv_BDF5178FDF3E50919275319EE990C01E">
             <properties context=''>
-              <relation connection="textscan.3a773575d72a7ddcb95b99a6349f" name="fct_card_spending_monthly.csv" table="[fct_card_spending_monthly#csv]" type="table">
+              <relation connection="textscan.cae2fc032e5f2689002af1005c56" name="fct_card_spending_monthly.csv" table="[fct_card_spending_monthly#csv]" type="table">
                 <columns character-set="UTF-8" header="yes" locale="ko_KR" separator=",">
                   <column datatype="integer" name="base_month" ordinal="0" />
                   <column datatype="string" name="region_key" ordinal="1" />
@@ -1903,6 +1906,9 @@
           </datasource-dependencies>
           <datasource-dependencies datasource="federated.payment">
             <column datatype="integer" default-format="n#,##0" name="[amount]" role="measure" type="quantitative" />
+            <column caption="이용금액 (억 원)" datatype="real" default-format="n#,##0" name="[amount_eok]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM([amount]) / 100000000" />
+            </column>
             <column caption="이용금액" datatype="integer" default-format="n#,##0" name="[amount_sum]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM([amount])" />
             </column>
@@ -1917,7 +1923,7 @@
             <column caption="선택 시도" datatype="boolean" name="[province_pick]" role="dimension" type="nominal">
               <calculation class="tableau" formula="[province] = [Parameters].[Parameter 2]" />
             </column>
-            <column-instance column="[amount_sum]" derivation="User" name="[usr:amount_sum:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[amount_eok]" derivation="User" name="[usr:amount_eok:qk]" pivot="key" type="quantitative" />
             <column-instance column="[month_start_date]" derivation="Month-Trunc" name="[tmn:month_start_date:qk]" pivot="key" type="quantitative" />
             <column-instance column="[mom_trend]" derivation="User" name="[usr:mom_trend:qk]" pivot="key" type="quantitative" />
             <column-instance column="[province_pick]" derivation="None" name="[none:province_pick:nk]" pivot="key" type="nominal" />
@@ -1931,6 +1937,9 @@
           <aggregation value='true' />
         </view>
         <style>
+          <style-rule element='axis'>
+            <encoding attr="space" class="0" domain-expand="false" field="[federated.payment].[usr:amount_eok:qk]" field-type="quantitative" scope="rows" type="space" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option='selection-relaxation-allow'>
@@ -1949,7 +1958,7 @@
             </style>
           </pane>
         </panes>
-        <rows>[federated.payment].[usr:amount_sum:qk]</rows>
+        <rows>[federated.payment].[usr:amount_eok:qk]</rows>
         <cols>[federated.payment].[tmn:month_start_date:qk]</cols>
       </table>
       <simple-id uuid='{70C82709-D31A-54CB-8D89-B8BA1D55E887}' />
@@ -2491,6 +2500,54 @@
     </worksheet>
   </worksheets>
   <dashboards>
+    <dashboard name="첫 화면">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>첫 화면</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <size maxheight='800' maxwidth='1200' minheight='800' minwidth='1200' />
+      <zones>
+        <zone h='100000' id='2' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h="7000" id="4" w="60000" x="0" y="0" type-v2="text">
+                <formatted-text>
+                  <run fontsize='15' bold='true'>미래 소비기반 진단: 카드 소비 6개월 (합성 데이터)</run>
+                </formatted-text>
+              </zone>
+              <zone h="7000" id="5" w="20000" x="60000" y="0" mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" />
+              <zone h="7000" id="6" w="20000" x="80000" y="0" mode="compact" param="[Parameters].[Parameter 2]" type-v2="paramctrl" />
+              <zone h="9000" id="7" w="100000" x="0" y="7000" type-v2="text">
+                <formatted-text>
+                  <run fontsize='11'>실제 카드 데이터가 아니라 같은 구조로 만든 합성 데이터입니다. 위에서 기준월과 시도를 고르면 카드 숫자와 월별 추이가 바뀝니다. 60대 이상은 2040년에도 인구가 늘어나는 연령대(미래 고객)입니다. 아래 오른쪽은 서울, 부산, 경기 상권을 네 유형으로 나눈 결과입니다.</run>
+                </formatted-text>
+              </zone>
+              <zone h="17000" id="8" w="25000" x="0" y="16000" name="카드 이용금액">
+                <layout-cache type-h='scalable' type-w='scalable' />
+              </zone>
+              <zone h="17000" id="9" w="25000" x="25000" y="16000" name="카드 건당">
+                <layout-cache type-h='scalable' type-w='scalable' />
+              </zone>
+              <zone h="17000" id="10" w="25000" x="50000" y="16000" name="카드 전월 대비">
+                <layout-cache type-h='scalable' type-w='scalable' />
+              </zone>
+              <zone h="17000" id="11" w="25000" x="75000" y="16000" name="카드 60대 이상">
+                <layout-cache type-h='scalable' type-w='scalable' />
+              </zone>
+              <zone h="67000" id="12" w="55000" x="0" y="33000" name="월별 추이">
+                <layout-cache type-h='scalable' type-w='scalable' />
+              </zone>
+              <zone h="41540" id="13" w="45000" x="55000" y="33000" name="유형별 건수">
+                <layout-cache type-h='scalable' type-w='scalable' />
+              </zone>
+              <zone h="25460" id="14" w="45000" x="55000" y="74540" name="착시성장 비율">
+                <layout-cache type-h='scalable' type-w='scalable' />
+              </zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{DA0BD182-68B2-50C5-9921-91F8BFC8C0EC}' />
+    </dashboard>
     <dashboard name="개요">
       <layout-options>
         <title>
@@ -2526,7 +2583,7 @@
               </zone>
         </zone>
       </zones>
-      <simple-id uuid='{DA0BD182-68B2-50C5-9921-91F8BFC8C0EC}' />
+      <simple-id uuid='{A931EB57-E25E-5768-AF80-49216F57BF4C}' />
     </dashboard>
     <dashboard name="변동 이유">
       <layout-options>
@@ -2554,7 +2611,7 @@
               </zone>
         </zone>
       </zones>
-      <simple-id uuid='{A931EB57-E25E-5768-AF80-49216F57BF4C}' />
+      <simple-id uuid='{EEDCBFDD-F2AF-5B7D-8917-B2D845697665}' />
     </dashboard>
     <dashboard name="미래 소비기반">
       <layout-options>
@@ -2583,7 +2640,7 @@
               </zone>
         </zone>
       </zones>
-      <simple-id uuid='{EEDCBFDD-F2AF-5B7D-8917-B2D845697665}' />
+      <simple-id uuid='{DC6F802A-B8F6-5525-B443-D0E17447F7A6}' />
     </dashboard>
     <dashboard name="상권 상세">
       <layout-options>
@@ -2612,29 +2669,34 @@
               </zone>
         </zone>
       </zones>
-      <simple-id uuid='{DC6F802A-B8F6-5525-B443-D0E17447F7A6}' />
+      <simple-id uuid='{06CD73E8-C300-543C-B963-1DCD43C20AD0}' />
     </dashboard>
   </dashboards>
   <windows source-height='30'>
-    <window class='dashboard' maximized='true' name="개요">
-      <viewpoints />
-      <active id='-1' />
-      <simple-id uuid='{06CD73E8-C300-543C-B963-1DCD43C20AD0}' />
-    </window>
-    <window class='dashboard' name="변동 이유">
+    <window class='dashboard' maximized='true' name="첫 화면">
       <viewpoints />
       <active id='-1' />
       <simple-id uuid='{95E8EB87-B4C3-5739-8ED4-9C77B6DE5C68}' />
     </window>
-    <window class='dashboard' name="미래 소비기반">
+    <window class='dashboard' name="개요">
       <viewpoints />
       <active id='-1' />
       <simple-id uuid='{4FFFF57F-D727-5F87-A68B-4AF25CA2DE51}' />
     </window>
-    <window class='dashboard' name="상권 상세">
+    <window class='dashboard' name="변동 이유">
       <viewpoints />
       <active id='-1' />
       <simple-id uuid='{81DF8767-F4CC-546B-A3AD-F66BEDC46F54}' />
+    </window>
+    <window class='dashboard' name="미래 소비기반">
+      <viewpoints />
+      <active id='-1' />
+      <simple-id uuid='{2DB9CB8A-D566-50E4-A864-D7725394B3CB}' />
+    </window>
+    <window class='dashboard' name="상권 상세">
+      <viewpoints />
+      <active id='-1' />
+      <simple-id uuid='{8EB2E130-B1CB-5DE6-A81B-033924783B84}' />
     </window>
     <window class="worksheet" name="카드 이용금액">
       <cards>
@@ -2646,7 +2708,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{2DB9CB8A-D566-50E4-A864-D7725394B3CB}' />
+      <simple-id uuid='{4A7EAC88-BF96-522C-92ED-A6E62363E89B}' />
     </window>
     <window class="worksheet" name="카드 건당">
       <cards>
@@ -2658,7 +2720,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{8EB2E130-B1CB-5DE6-A81B-033924783B84}' />
+      <simple-id uuid='{10A7B8B3-2549-5C99-A959-42D25EB169B2}' />
     </window>
     <window class="worksheet" name="카드 전월 대비">
       <cards>
@@ -2670,7 +2732,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{4A7EAC88-BF96-522C-92ED-A6E62363E89B}' />
+      <simple-id uuid='{38E363A1-7E4E-55D4-AB03-CB6D3B95B0AD}' />
     </window>
     <window class="worksheet" name="카드 60대 이상">
       <cards>
@@ -2682,7 +2744,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{10A7B8B3-2549-5C99-A959-42D25EB169B2}' />
+      <simple-id uuid='{B6C790AC-275C-5DC2-9EED-BF9A7D2ED2CE}' />
     </window>
     <window class="worksheet" name="월별 추이">
       <cards>
@@ -2694,7 +2756,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{38E363A1-7E4E-55D4-AB03-CB6D3B95B0AD}' />
+      <simple-id uuid='{A457B2A6-96DF-54CF-8FF4-40BDE34C324E}' />
     </window>
     <window class="worksheet" name="폭포 전체">
       <cards>
@@ -2706,7 +2768,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{B6C790AC-275C-5DC2-9EED-BF9A7D2ED2CE}' />
+      <simple-id uuid='{CF912E50-D41F-5D32-A4F5-EB9A5482AA07}' />
     </window>
     <window class="worksheet" name="폭포 원인">
       <cards>
@@ -2718,7 +2780,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{A457B2A6-96DF-54CF-8FF4-40BDE34C324E}' />
+      <simple-id uuid='{9EB60DB5-EF06-548C-AFC1-FCCA18C372E1}' />
     </window>
     <window class="worksheet" name="진단 산점도">
       <cards>
@@ -2730,7 +2792,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{CF912E50-D41F-5D32-A4F5-EB9A5482AA07}' />
+      <simple-id uuid='{4C750803-8FC9-5D9B-8373-96B80A198C71}' />
     </window>
     <window class="worksheet" name="유형별 건수">
       <cards>
@@ -2742,7 +2804,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{9EB60DB5-EF06-548C-AFC1-FCCA18C372E1}' />
+      <simple-id uuid='{4E21E6C0-7C6C-5044-8348-6F0DA5EF5CC9}' />
     </window>
     <window class="worksheet" name="착시성장 비율">
       <cards>
@@ -2754,7 +2816,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{4C750803-8FC9-5D9B-8373-96B80A198C71}' />
+      <simple-id uuid='{BAA2C35C-3F24-55F6-A7BB-148864EBBCBA}' />
     </window>
     <window class="worksheet" name="연령대 구성">
       <cards>
@@ -2766,7 +2828,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{4E21E6C0-7C6C-5044-8348-6F0DA5EF5CC9}' />
+      <simple-id uuid='{BC4D1917-50AE-581F-86E8-DB85B3708FF4}' />
     </window>
     <window class="worksheet" name="상권 정보">
       <cards>
@@ -2778,7 +2840,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid='{BAA2C35C-3F24-55F6-A7BB-148864EBBCBA}' />
+      <simple-id uuid='{876C6BCA-96DF-5B0C-879E-DFA25A305A94}' />
     </window>
   </windows>
 </workbook>
