@@ -34,6 +34,11 @@ Tableau 2026.3에서 열면 결제 원본에서 `Logical Query missing field [ag
 - **상권 이름이 잘림.** `경기도 가평군 대형할인점`이 표 칸에서 잘렸습니다. 시도를 앞 두 글자(`경기`)로 줄이고, 행 머리글 너비를 `<style-rule element='header'><format attr='width' …/>`로 넓혔습니다. 같은 규칙을 `element='cell'`에 두면 오류 없이 무시됩니다. 서울, 부산 모두 중구가 있어 시도는 지우지 않았습니다.
 - **폭포 전체의 효과 막대가 작음.** 축을 0부터 시작하지 않게 하려고 축 `encoding`에 `include-zero='false'`를 넣었더니 Tableau가 `attribute 'include-zero' is not declared`로 파일을 열지 못했습니다. 올바른 속성을 찾지 못해 빼고, 효과는 옆의 '원인만' 차트로 봅니다. (올바른 속성은 `domain-expand='false'`였고, 31번에서 월별 추이에 적용함. 폭포에는 아직 적용하지 않음) 레이블은 억 원이라 왼쪽 차트에서도 숫자는 읽힙니다.
 
+### Tableau Public 게시 (2026-12-21)
+
+- 설치된 Tableau Desktop 무료 판은 서버 메뉴의 Tableau Public 항목이 꺼져 있어 게시할 수 없었다. 무료 Tableau Public 앱을 따로 설치해 게시했다.
+- 생성한 통합 문서는 CSV를 그대로 연결하는데, Tableau Public은 추출(`.hyper`)만 받아 파일을 열지 않았다(오류 3C242D89). Tableau Desktop에서 원본 3개를 추출로 바꾸고 `.twbx`로 묶어 해결했다. 생성 스크립트에 추출을 넣지 않은 것은, 추출 파일은 Tableau만 만들 수 있고 저장소의 `.twb`는 텍스트로 diff를 보려는 목적이기 때문이다.
+
 ## 확인한 것
 
 - 합성, 서울특별시, 2026-05 카드 값이 정답지와 같음: 이용금액 11,343억 원, 건당 19,863원, 전월 대비 +1.37%, 60대 이상 14.74%.
