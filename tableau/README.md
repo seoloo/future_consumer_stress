@@ -134,3 +134,12 @@ KPI 카드는 기준월 매개 변수로 고른 달을 식 안에서 찾습니�
 
 - 통합 문서는 **`.twb`(텍스트, 데이터 없음)** 로 `tableau/`에 저장해 git에 올립니다. 변경 내역을 diff로 볼 수 있습니다. Tableau에서 고친 것을 저장하면 다음에 생성 스크립트를 돌릴 때 덮이므로, 오래 둘 변경은 생성 스크립트에 옮깁니다.
 - `.twbx`(데이터를 묶은 패키지)는 git에 올리지 않습니다. Tableau Public에 올릴 때만 씁니다.
+
+## 7. Tableau Public에 올리기
+
+게시한 화면: [Tableau Public](https://public.tableau.com/app/profile/.24261540/viz/FutureConsumerStress-/sheet0)
+
+1. Tableau Desktop에서 합성 CSV로 연 통합 문서의 데이터 원본 3개(결제, 진단, 폭포)를 각각 **데이터 → 원본 → 데이터 추출 → 설정 저장**으로 추출로 바꿉니다. Tableau Public은 추출이 아닌 연결이 있으면 파일을 열지 않습니다(오류 3C242D89).
+2. **파일 → 패키지 통합 문서 내보내기**로 `.twbx`를 저장합니다. 저장소 안이라면 git에서 빠지는 `private/`에 둡니다.
+3. 무료 Tableau Public 앱에서 `.twbx`를 열고 **파일 → Tableau Public에 다른 이름으로 저장**, 로그인 뒤 제목을 넣고 저장합니다. Tableau Desktop 무료 판은 이 메뉴가 꺼져 있습니다.
+4. 올리기 전에 원본 CSV가 섞이지 않았는지 `.twbx` 안 파일 목록을 확인합니다.
