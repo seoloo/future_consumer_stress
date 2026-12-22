@@ -98,7 +98,11 @@ gold 스키마만 읽기 전용으로 읽어, 지역과 업종별 Stress와 4유
 
 ### Tableau 화면
 
-dbt mart를 CSV로 내보내 만든 Tableau 대시보드 4개입니다. **[Tableau Public에서 보기](https://public.tableau.com/app/profile/.24261540/viz/FutureConsumerStress-/sheet0)** (합성 데이터라 숫자에 뜻이 없음). 만드는 법은 [Tableau 화면](tableau/README.md)에 있습니다.
+dbt mart를 CSV로 내보내 만든 Tableau 대시보드입니다. **[Tableau Public에서 보기](https://public.tableau.com/app/profile/.24261540/viz/FutureConsumerStress-/sheet0)** (합성 데이터라 숫자에 뜻이 없음). 만드는 법은 [Tableau 화면](tableau/README.md)에 있습니다.
+
+저장소의 통합 문서에는 처음 보이는 '첫 화면'이 더 있습니다. 기준월과 시도를 고르면 카드와 월별 추이가 바뀌고, 아래 오른쪽은 상권 4유형 건수와 성장 상권 중 착시성장 비율입니다. 게시한 화면에는 아직 없어 다시 게시한 뒤 반영합니다.
+
+![Tableau 첫 화면 (합성)](docs/dashboard/tableau_first_screen.png)
 
 | 개요 (합성) | 변동 이유 (합성) |
 |---|---|

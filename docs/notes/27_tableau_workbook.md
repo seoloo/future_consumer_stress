@@ -2,7 +2,7 @@
 
 ## 한 줄 요약
 
-합성 CSV를 읽는 Tableau 통합 문서(`tableau/future_consumer_stress.twb`)를 Tableau에서 손으로 끌어 만들지 않고, 파이썬 스크립트(`ops/tableau_workbook.py`)가 XML로 써 냅니다. 데이터 원본 셋, 계산 필드, 시트 12개, 대시보드 4개, 필터 동작 하나가 들어 있습니다.
+합성 CSV를 읽는 Tableau 통합 문서(`tableau/future_consumer_stress.twb`)를 Tableau에서 손으로 끌어 만들지 않고, 파이썬 스크립트(`ops/tableau_workbook.py`)가 XML로 써 냅니다. 데이터 원본 셋, 계산 필드, 시트 12개, 대시보드 5개(31번에서 '첫 화면' 추가), 필터 동작 하나가 들어 있습니다.
 
 ## 결정 기록
 
@@ -32,7 +32,7 @@ Tableau 2026.3에서 열면 결제 원본에서 `Logical Query missing field [ag
 
 - **축 숫자가 13자리.** 월별 추이와 폭포 축이 `1,200,000,000,000`처럼 원 단위였습니다. 억 원으로 나눈 계산 필드(`이용금액 (억 원)`, `막대 시작 (억 원)`, `변화 (억 원)`)로 바꿨습니다. Gantt 막대는 크기가 축과 같은 단위라야 해서 시작점과 길이를 함께 나눴습니다.
 - **상권 이름이 잘림.** `경기도 가평군 대형할인점`이 표 칸에서 잘렸습니다. 시도를 앞 두 글자(`경기`)로 줄이고, 행 머리글 너비를 `<style-rule element='header'><format attr='width' …/>`로 넓혔습니다. 같은 규칙을 `element='cell'`에 두면 오류 없이 무시됩니다. 서울, 부산 모두 중구가 있어 시도는 지우지 않았습니다.
-- **폭포 전체의 효과 막대가 작음.** 축을 0부터 시작하지 않게 하려고 축 `encoding`에 `include-zero='false'`를 넣었더니 Tableau가 `attribute 'include-zero' is not declared`로 파일을 열지 못했습니다. 올바른 속성을 찾지 못해 빼고, 효과는 옆의 '원인만' 차트로 봅니다. 레이블은 억 원이라 왼쪽 차트에서도 숫자는 읽힙니다.
+- **폭포 전체의 효과 막대가 작음.** 축을 0부터 시작하지 않게 하려고 축 `encoding`에 `include-zero='false'`를 넣었더니 Tableau가 `attribute 'include-zero' is not declared`로 파일을 열지 못했습니다. 올바른 속성을 찾지 못해 빼고, 효과는 옆의 '원인만' 차트로 봅니다. (올바른 속성은 `domain-expand='false'`였고, 31번에서 월별 추이에 적용함. 폭포에는 아직 적용하지 않음) 레이블은 억 원이라 왼쪽 차트에서도 숫자는 읽힙니다.
 
 ### Tableau Public 게시 (2026-12-21)
 
