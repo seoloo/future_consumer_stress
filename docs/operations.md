@@ -166,3 +166,45 @@ PostgreSQL은 비밀번호를 볼륨을 처음 만들 때만 정합니다. 그�
 - [ ] 대시보드 개요의 '✓ gold_market_type_counts와 같습니다'
 - [ ] 원본 원래 위치에 이번 달 파일도 복사해 둠
 - [ ] 디스크 여유 (`docker system df`)
+
+## 10. 실시간 상권현황 수집
+
+`.env`에 `SEOUL_API_KEY`가 있어야 합니다. 이 절의 명령은 아직 이 PC에서 돌려 보지 않았습니다. 설계는 [기록 32](notes/32_realtime_collection.md)에 있습니다.
+
+1. **한 곳 시험 (인증키 없이).** `"success": 1`이 나오면 서버 연결과 응답 형식이 맞습니다.
+
+```powershell
+.venv\Scripts\python -m future_stress.ingest.realtime_commercial collect --sample
+```
+
+2. **인증키로 한 번 수집.** 20곳을 부릅니다. 실패한 장소와 이유가 `failed`에 나옵니다.
+
+```powershell
+.venv\Scripts\python -m future_stress.ingest.realtime_commercial collect
+```
+
+3. **빠진 시각과 장소 보기.**
+
+```powershell
+.venv\Scripts\python -m future_stress.ingest.realtime_commercial missing
+```
+
+4. **30분마다 자동 수집.** Airflow를 띄우고 DAG를 켭니다. PC나 Airflow가 꺼져 있던 시각은 채울 수 없고 '미실행'으로 남습니다.
+
+```powershell
+docker compose --profile airflow up -d
+```
+
+```powershell
+docker compose exec airflow airflow dags unpause seoul_realtime_commercial
+```
+
+멈출 때는 `unpause` 대신 `pause`를 씁니다. 주기를 바꾸면 Airflow가 DAG 파일을 다시 읽은 뒤 반영됩니다.
+
+| `failed`에 나온 이유 | 할 일 |
+|---|---|
+| `INFO-100` | 인증키가 틀렸거나 아직 쓸 수 없음. `.env`의 `SEOUL_API_KEY` 확인 |
+| `연결 오류` | 인터넷 연결 확인. 회사, 학교 망이 8088 포트를 막을 수 있음 |
+| `상권 값 없음`, `다른 장소의 응답` | 장소 이름 표기나 응답 형식이 다름. 저장된 원본 파일의 `body` 확인 |
+
+수집한 원본은 다시 받을 수 없습니다. 7번의 '다시 만들기' 대상이 아니므로 `data/realtime/`을 지우지 않습니다.
