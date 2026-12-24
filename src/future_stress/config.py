@@ -18,6 +18,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = PROJECT_ROOT / "data"
 RAW_DATA_DIR = DATA_DIR / "raw"                         # 공모전 원본을 처음 넣어 두는 곳 (저장소에 올리지 않음)
 KOSIS_RAW_DIR = RAW_DATA_DIR / "kosis"                  # KOSIS API로 받은 장래인구 원본 응답 (kosis.py)
+REALTIME_DIR = DATA_DIR / "realtime" / "seoul_commercial"   # 서울 실시간 상권현황 원본 응답 (realtime_commercial.py)
+REALTIME_SAMPLE_DIR = DATA_DIR / "realtime_sample"      # 샘플 키로 시험한 결과. 실제 수집 기록과 섞이지 않게 따로
 OUTPUT_DIR = PROJECT_ROOT / "output"                    # 공모전 결과표와 같은 형식의 CSV
 PUBLISHED_RESULTS_DIR = PROJECT_ROOT / "contest" / "results"   # 발표자료에 실린 결과 (비교 기준)
 
@@ -65,6 +67,11 @@ def months_ending(end_month, length=ANALYSIS_LENGTH):
 # 배치 월을 정할 때 쓰는 시간대. Airflow는 실행 시각을 UTC로 넘겨주는데, 한국 시간 1일 0시는 UTC로는 전날이라
 # 그대로 읽으면 한 달이 어긋납니다 (orchestration.batch_month_for_run).
 TIMEZONE = "Asia/Seoul"
+
+# 서울 실시간 상권현황 수집 범위의 기본값. 20곳 × 하루 48번 = 960회 (하루 한도를 1,000회로 가정, 확인 필요).
+# .env의 REALTIME_PLACE_COUNT, REALTIME_INTERVAL_MINUTES로 바꿉니다.
+REALTIME_PLACE_COUNT = 20
+REALTIME_INTERVAL_MINUTES = 30
 
 # 장래인구 증감률의 기준연도와 비교연도.
 # "2026년 인구 대비 2035, 2040년에 몇 % 늘거나 줄어드는가"를 계산합니다.
