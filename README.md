@@ -215,6 +215,7 @@ Docker 서비스, dbt, Airflow, 대시보드까지 돌리는 방법은 [시작�
 
 | 문서 | 내용 |
 |---|---|
+| [기획안](docs/기획안.md) | 앞으로 할 일의 기준: 주장 범위, 세 층 구성, 기술 스택, 요구사항, 검증 기준 |
 | [분석 내용](docs/analysis.md) | 분석 질문, 공식, 4유형, 결과, 검증 |
 | [분석 메모 01: 월별 변동 이유](docs/insights/01_monthly_change.md) | 건수 효과, 건당 금액 효과, 연령 구성 효과, 하루 평균 |
 | [분석 메모 02: A/B 실험 설계](docs/insights/02_experiment_design.md) | MDE, 필요한 상권 수, CUPED, A/A |
