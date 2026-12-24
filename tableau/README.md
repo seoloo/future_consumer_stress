@@ -4,7 +4,7 @@ dbt `mart` 스키마를 Tableau로 보는 곳입니다. 지표 정의는 [KPI �
 
 ![첫 화면 (합성 데이터)](../docs/dashboard/tableau_first_screen.png)
 
-공개 링크: [Tableau Public](https://public.tableau.com/app/profile/.24261540/viz/FutureConsumerStress-/sheet0) (게시된 화면에는 아직 '첫 화면'이 없고, 다시 게시한 뒤 반영)
+공개 링크: [Tableau Public](https://public.tableau.com/app/profile/.24261540/viz/FutureConsumerStress-/sheet0_1) (열면 '첫 화면'이 먼저 나옴)
 
 ## 1. CSV 내보내기
 
@@ -30,7 +30,7 @@ docker compose up -d
 
 ## 2. 통합 문서 열기, 데이터 연결
 
-만들어 둔 통합 문서 `tableau/future_consumer_stress.twb`를 Tableau Desktop이나 Tableau Public에서 열면 됩니다. CSV는 .twb 기준 상대 경로(`data/synthetic/`)로 읽으므로, 1번에서 합성 CSV를 내보낸 뒤 그대로 열면 화면이 나옵니다. 원본 폴더(`data/original/`)는 읽지 않습니다.
+만들어 둔 통합 문서 `tableau/future_consumer_stress.twb`를 Tableau Desktop에서 열면 됩니다. Tableau Public 앱은 추출이 아닌 연결을 열지 않아서, Public에 올릴 때는 7번 순서를 따릅니다. CSV는 .twb 기준 상대 경로(`data/synthetic/`)로 읽으므로, 1번에서 합성 CSV를 내보낸 뒤 그대로 열면 화면이 나옵니다. 원본 폴더(`data/original/`)는 읽지 않습니다.
 
 .twb는 손으로 고치지 않고 생성 스크립트로 다시 만듭니다. 필드 이름을 바꿀 때 한 곳만 고치면 되고, 모든 식의 필드가 CSV 열로 풀리는지 검사할 수 있기 때문입니다.
 
@@ -142,7 +142,7 @@ KPI 카드는 기준월 매개 변수로 고른 달을 식 안에서 찾습니�
 
 ## 7. Tableau Public에 게시하기
 
-게시는 로그인이 필요해서 사람이 직접 합니다. 올린 통합 문서는 누구나 데이터까지 내려받을 수 있으므로 합성 데이터만 담습니다. 먼저 게시한 화면: [Tableau Public](https://public.tableau.com/app/profile/.24261540/viz/FutureConsumerStress-/sheet0)
+게시는 로그인이 필요해서 사람이 직접 합니다. 올린 통합 문서는 누구나 데이터까지 내려받을 수 있으므로 합성 데이터만 담습니다. 게시한 화면: [Tableau Public](https://public.tableau.com/app/profile/.24261540/viz/FutureConsumerStress-/sheet0_1)
 
 1. 합성 CSV를 내보내고(1번), 통합 문서를 다시 만듭니다(2번).
 2. 업로드용 패키지를 만듭니다. `.twb`와 합성 CSV 8개만 묶고, 원본 폴더를 가리키면 멈춥니다. 결과는 `tableau/dist/future_consumer_stress.twbx`(git 제외).
@@ -151,10 +151,11 @@ KPI 카드는 기준월 매개 변수로 고른 달을 식 안에서 찾습니�
 .venv\Scripts\python -m future_stress.ops.tableau_package
 ```
 
-3. 만든 `.twbx`를 Tableau Desktop이나 Tableau Public에서 열어 '첫 화면'이 그려지는지 봅니다. 기준월 2026-05, 서울특별시에서 11,343억 원, 19,863원, +1.37%, 14.74%가 나와야 합니다.
-4. 본인 Tableau Public 계정으로 로그인해 게시합니다. 이 PC의 Tableau 2026.3 Desktop에는 메뉴 `서버(S)` 아래에 `Tableau Public(T)` 항목이 있고, Tableau 도움말은 이 아래의 `Save to Tableau Public`(한글 이름은 화면에서 확인하지 못함)으로 저장하라고 안내합니다([Save Workbooks to Tableau Public](https://help.tableau.com/current/pro/desktop/en-gb/publish_workbooks_tableaupublic.htm)). 이 메뉴가 안 열리면 무료 Tableau Public 앱에서 `.twbx`를 열어 저장합니다(그 앱의 메뉴 이름은 확인하지 못함).
-   - Tableau Public은 추출이 아닌 연결이 있으면 파일을 열지 않습니다(오류 3C242D89). 이 도구가 만든 `.twbx`는 CSV 연결 그대로라, 올리기 전에 데이터 원본 3개(결제, 진단, 폭포)를 각각 **데이터 → 원본 → 데이터 추출 → 설정 저장**으로 추출로 바꿉니다. 이어서 **파일 → 패키지 통합 문서 내보내기**로 다시 저장합니다.
-   - 먼저 게시한 사람의 기록으로는, Desktop 무료 판은 Public 저장 메뉴가 꺼져 있어 Tableau Public 앱에서 `.twbx`를 열고 **파일 → Tableau Public에 다른 이름으로 저장**을 썼습니다.
-5. 게시할 때 첫 화면 대시보드가 열리도록 합니다. 올린 뒤 `.twbx` 안 파일 목록에 원본 CSV가 없는지 확인하고, 캡처를 갱신합니다.
+3. 만든 `.twbx`를 Tableau Desktop에서 열어 '첫 화면'이 그려지는지 봅니다. 기준월 2026-05, 서울특별시에서 11,343억 원, 19,863원, +1.37%, 14.74%가 나와야 합니다.
+4. Tableau Desktop에서 데이터 원본 3개(결제, 진단, 폭포)를 각각 **데이터 → 원본 → 데이터 추출 → 설정 저장**으로 추출로 바꾸고 **Ctrl+S**로 저장합니다. `.twbx` 안에 `federated*.hyper` 세 개가 생깁니다. Tableau Public 앱은 추출이 아닌 연결이 있으면 파일을 열지 않습니다(오류 3C242D89).
+5. 무료 Tableau Public 앱(`Tableau Public 2026.3`)에서 그 `.twbx`를 열고, 본인 계정으로 로그인한 뒤 **파일 → Tableau Public에 다른 이름으로 저장**을 고릅니다. Desktop 무료 판은 `서버 → Tableau Public` 메뉴가 꺼져 있습니다.
+   - 제목을 `Future Consumer Stress - 미래 소비기반 진단 (합성 데이터)` 그대로 두면 덮어쓸지 묻고, 주소(`FutureConsumerStress-`)가 그대로 유지됩니다.
+   - 덮어쓰면 대시보드 주소가 새로 붙을 수 있습니다. 2026-12-24 재게시 때 '첫 화면'은 `sheet0_1`이 됐고, 예전 `sheet0`은 '개요'를 엽니다. 게시한 뒤 링크를 확인해 README를 맞춥니다.
+6. 첫 화면은 통합 문서의 첫 대시보드라 기본 화면이 됩니다. 시트는 숨겨 두어(생성기가 `hidden`으로 만듦) 대시보드 다섯 개만 남습니다. 올린 뒤 `.twbx` 안 파일 목록에 원본 CSV가 없는지 확인하고, 캡처를 갱신합니다.
 
 `.twbx`를 고쳐 쓰지 않습니다. 화면을 바꾸려면 생성 스크립트를 고쳐 `.twb`, `.twbx`를 다시 만듭니다.
