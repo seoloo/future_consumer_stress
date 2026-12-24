@@ -30,6 +30,18 @@
 - 테스트: `tests/test_tableau_package.py` 5개(zip에 `.twb`와 합성 CSV만, CSV 없음, 머리글 불일치, 원본 경로, 문서에 `original`이 있으면 거부), 생성기 테스트 11개 통과.
 - 확인하지 못한 것: Tableau Public 게시 자체(사용자가 직접), 게시한 뒤 화면.
 
+## 재게시 (2026-12-24)
+
+| 결정 | 이유 |
+|---|---|
+| 같은 제목으로 덮어씀 | 주소(`FutureConsumerStress-`)를 그대로 두려고. 제목을 바꾸면 새 주소가 생기고 예전 게시물이 따로 남음 |
+| 대시보드 창에 시트 목록(viewpoints)을 적음 | 빈 `<viewpoints />`는 Desktop은 열지만 Public 앱은 오류 2805CF18로 열지 않음. 첫 화면을 뺀 파일도 같은 오류여서 첫 화면 탓이 아님을 확인함 |
+| 시트 창을 숨김(`hidden='true'`) | 게시 화면에 대시보드 다섯 개만 보이게 하려고. Desktop에서 추출로 바꿔 저장해도 숨김이 유지됨 |
+| README 링크를 `sheet0_1`로 바꿈 | 덮어쓰자 첫 화면에 새 주소가 붙음. 예전 `sheet0`은 '개요'를 엶 |
+
+- 확인: Public API(`/profile/api/single_workbook/FutureConsumerStress-`)의 기본 화면 이름이 '첫 화면'. 게시 화면 카드가 정답지와 같음.
+- 확인하지 못한 것: 게시 설정의 '시트를 탭으로 표시'가 꺼져 있음(`showTabs: false`). Public 웹에서 켜야 나머지 네 화면으로 넘어갈 수 있음.
+
 ## 점검 질문
 
 - 패키지에 원본 CSV가 들어가지 않았는가? (도구가 목록을 출력하고 테스트가 막음)

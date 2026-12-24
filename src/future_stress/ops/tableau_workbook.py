@@ -779,14 +779,38 @@ def action_xml() -> str:
     ])
 
 
+def dashboard_sheets(name: str) -> list[str]:
+    """대시보드에 놓인 시트 이름(정렬). 글, 매개변수 칸은 뺀다."""
+    found = set()
+
+    def walk(content):
+        if isinstance(content, list):
+            for c, _ in content:
+                walk(c)
+        elif not content.startswith(("text:", "note:", "param:")):
+            found.add(content)
+            if name == "상권 상세" and content == "상권 정보":
+                found.update(c for c, _ in DETAIL_RIGHT)
+
+    for _, items in DASHBOARDS[name]:
+        for content, _ in items:
+            walk(content)
+    return sorted(found)
+
+
 def windows_xml() -> str:
+    # 대시보드 창에는 놓인 시트를 viewpoint로 적는다. 비워 두면 Tableau Desktop은 열지만
+    # Tableau Public 앱은 '대시보드가 참조하는 시트에 시각적 표현이 없다'(2805CF18)며 열지 않는다.
+    # 시트 창은 숨긴다(hidden). 게시한 화면의 탭에 대시보드 다섯 개만 보이게 하려고
     lines = ["  <windows source-height='30'>"]
     for i, name in enumerate(DASHBOARDS):
         maxed = " maximized='true'" if i == 0 else ""
-        lines += [f"    <window class='dashboard'{maxed} {attrs(name=name)}>", "      <viewpoints />", "      <active id='-1' />",
+        points = ["      <viewpoints>", *[f"        <viewpoint {attrs(name=s)} />" for s in dashboard_sheets(name)],
+                  "      </viewpoints>"]
+        lines += [f"    <window class='dashboard'{maxed} {attrs(name=name)}>", *points, "      <active id='-1' />",
                   f"      <simple-id uuid='{uid()}' />", "    </window>"]
     for s in SHEETS:
-        lines += [f"    <window {attrs(**{'class': 'worksheet'}, name=s.name)}>", "      <cards>",
+        lines += [f"    <window {attrs(**{'class': 'worksheet'}, hidden='true', name=s.name)}>", "      <cards>",
                   "        <edge name='left'>", "          <strip size='160'>",
                   "            <card type='pages' />", "            <card type='filters' />",
                   "            <card type='marks' />", "          </strip>", "        </edge>",
