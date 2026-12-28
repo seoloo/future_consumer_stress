@@ -81,3 +81,18 @@ def test_market_colors_cover_mart_market_types():
     mart_types = set(re.findall(r"(?:then|else) '([^']+)'", case))
     assert len(mart_types) == 4
     assert set(tw.MARKET_COLORS) == mart_types
+
+
+def test_dashboard_windows_list_their_sheets(root):
+    # 비어 있으면 Tableau Public 앱이 통합 문서를 열지 않는다(2805CF18)
+    for dash in root.findall("./dashboards/dashboard"):
+        zones = {z.get("name") for z in dash.iter("zone") if z.get("name")}
+        window = root.find(f"./windows/window[@class='dashboard'][@name='{dash.get('name')}']")
+        points = {v.get("name") for v in window.findall("./viewpoints/viewpoint")}
+        assert points == zones, dash.get("name")
+
+
+def test_worksheet_windows_are_hidden(root):
+    windows = root.findall("./windows/window[@class='worksheet']")
+    assert len(windows) == len(tw.SHEETS)
+    assert all(w.get("hidden") == "true" for w in windows)

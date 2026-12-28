@@ -2695,31 +2695,56 @@
   </dashboards>
   <windows source-height='30'>
     <window class='dashboard' maximized='true' name="첫 화면">
-      <viewpoints />
+      <viewpoints>
+        <viewpoint name="월별 추이" />
+        <viewpoint name="유형별 건수" />
+        <viewpoint name="착시성장 비율" />
+        <viewpoint name="카드 60대 이상" />
+        <viewpoint name="카드 건당" />
+        <viewpoint name="카드 이용금액" />
+        <viewpoint name="카드 전월 대비" />
+      </viewpoints>
       <active id='-1' />
       <simple-id uuid='{95E8EB87-B4C3-5739-8ED4-9C77B6DE5C68}' />
     </window>
     <window class='dashboard' name="개요">
-      <viewpoints />
+      <viewpoints>
+        <viewpoint name="월별 추이" />
+        <viewpoint name="카드 60대 이상" />
+        <viewpoint name="카드 건당" />
+        <viewpoint name="카드 이용금액" />
+        <viewpoint name="카드 전월 대비" />
+      </viewpoints>
       <active id='-1' />
       <simple-id uuid='{4FFFF57F-D727-5F87-A68B-4AF25CA2DE51}' />
     </window>
     <window class='dashboard' name="변동 이유">
-      <viewpoints />
+      <viewpoints>
+        <viewpoint name="폭포 원인" />
+        <viewpoint name="폭포 전체" />
+      </viewpoints>
       <active id='-1' />
       <simple-id uuid='{81DF8767-F4CC-546B-A3AD-F66BEDC46F54}' />
     </window>
     <window class='dashboard' name="미래 소비기반">
-      <viewpoints />
+      <viewpoints>
+        <viewpoint name="유형별 건수" />
+        <viewpoint name="진단 산점도" />
+        <viewpoint name="착시성장 비율" />
+      </viewpoints>
       <active id='-1' />
       <simple-id uuid='{2DB9CB8A-D566-50E4-A864-D7725394B3CB}' />
     </window>
     <window class='dashboard' name="상권 상세">
-      <viewpoints />
+      <viewpoints>
+        <viewpoint name="상권 정보" />
+        <viewpoint name="연령대 구성" />
+        <viewpoint name="진단 산점도" />
+      </viewpoints>
       <active id='-1' />
       <simple-id uuid='{8EB2E130-B1CB-5DE6-A81B-033924783B84}' />
     </window>
-    <window class="worksheet" name="카드 이용금액">
+    <window class="worksheet" hidden="true" name="카드 이용금액">
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -2731,7 +2756,7 @@
       </cards>
       <simple-id uuid='{4A7EAC88-BF96-522C-92ED-A6E62363E89B}' />
     </window>
-    <window class="worksheet" name="카드 건당">
+    <window class="worksheet" hidden="true" name="카드 건당">
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -2743,7 +2768,7 @@
       </cards>
       <simple-id uuid='{10A7B8B3-2549-5C99-A959-42D25EB169B2}' />
     </window>
-    <window class="worksheet" name="카드 전월 대비">
+    <window class="worksheet" hidden="true" name="카드 전월 대비">
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -2755,7 +2780,7 @@
       </cards>
       <simple-id uuid='{38E363A1-7E4E-55D4-AB03-CB6D3B95B0AD}' />
     </window>
-    <window class="worksheet" name="카드 60대 이상">
+    <window class="worksheet" hidden="true" name="카드 60대 이상">
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -2767,7 +2792,7 @@
       </cards>
       <simple-id uuid='{B6C790AC-275C-5DC2-9EED-BF9A7D2ED2CE}' />
     </window>
-    <window class="worksheet" name="월별 추이">
+    <window class="worksheet" hidden="true" name="월별 추이">
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -2779,7 +2804,7 @@
       </cards>
       <simple-id uuid='{A457B2A6-96DF-54CF-8FF4-40BDE34C324E}' />
     </window>
-    <window class="worksheet" name="폭포 전체">
+    <window class="worksheet" hidden="true" name="폭포 전체">
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -2791,7 +2816,7 @@
       </cards>
       <simple-id uuid='{CF912E50-D41F-5D32-A4F5-EB9A5482AA07}' />
     </window>
-    <window class="worksheet" name="폭포 원인">
+    <window class="worksheet" hidden="true" name="폭포 원인">
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -2803,7 +2828,7 @@
       </cards>
       <simple-id uuid='{9EB60DB5-EF06-548C-AFC1-FCCA18C372E1}' />
     </window>
-    <window class="worksheet" name="진단 산점도">
+    <window class="worksheet" hidden="true" name="진단 산점도">
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -2815,7 +2840,7 @@
       </cards>
       <simple-id uuid='{4C750803-8FC9-5D9B-8373-96B80A198C71}' />
     </window>
-    <window class="worksheet" name="유형별 건수">
+    <window class="worksheet" hidden="true" name="유형별 건수">
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -2827,7 +2852,7 @@
       </cards>
       <simple-id uuid='{4E21E6C0-7C6C-5044-8348-6F0DA5EF5CC9}' />
     </window>
-    <window class="worksheet" name="착시성장 비율">
+    <window class="worksheet" hidden="true" name="착시성장 비율">
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -2839,7 +2864,7 @@
       </cards>
       <simple-id uuid='{BAA2C35C-3F24-55F6-A7BB-148864EBBCBA}' />
     </window>
-    <window class="worksheet" name="연령대 구성">
+    <window class="worksheet" hidden="true" name="연령대 구성">
       <cards>
         <edge name='left'>
           <strip size='160'>
@@ -2851,7 +2876,7 @@
       </cards>
       <simple-id uuid='{BC4D1917-50AE-581F-86E8-DB85B3708FF4}' />
     </window>
-    <window class="worksheet" name="상권 정보">
+    <window class="worksheet" hidden="true" name="상권 정보">
       <cards>
         <edge name='left'>
           <strip size='160'>

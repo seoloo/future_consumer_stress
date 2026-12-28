@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/seoloo/future_consumer_stress/actions/workflows/ci.yml/badge.svg)](https://github.com/seoloo/future_consumer_stress/actions/workflows/ci.yml)
 
+**대시보드 바로 보기: [Tableau Public](https://public.tableau.com/app/profile/.24261540/viz/FutureConsumerStress-/sheet0_1)** (합성 데이터)
+
 "지금 매출이 늘고 있는 상권은 2040년에도 버틸까?"를 BC카드 결제 데이터와 장래인구로 진단하는 프로젝트입니다. 공모전에서 한 분석을 매달 같은 결과가 나오도록 다시 만들고, 그 위에서 지표가 왜 움직였는지와 지원 전략의 효과를 어떻게 잴지까지 이어서 봤습니다.
 
 | 질문 | 답 | 자세히 |
@@ -98,9 +100,9 @@ gold 스키마만 읽기 전용으로 읽어, 지역과 업종별 Stress와 4유
 
 ### Tableau 화면
 
-dbt mart를 CSV로 내보내 만든 Tableau 대시보드입니다. **[Tableau Public에서 보기](https://public.tableau.com/app/profile/.24261540/viz/FutureConsumerStress-/sheet0)** (합성 데이터라 숫자에 뜻이 없음). 만드는 법은 [Tableau 화면](tableau/README.md)에 있습니다.
+dbt mart를 CSV로 내보내 만든 Tableau 대시보드입니다. **[Tableau Public에서 보기](https://public.tableau.com/app/profile/.24261540/viz/FutureConsumerStress-/sheet0_1)** (합성 데이터라 숫자에 뜻이 없음). 만드는 법은 [Tableau 화면](tableau/README.md)에 있습니다.
 
-저장소의 통합 문서에는 처음 보이는 '첫 화면'이 더 있습니다. 기준월과 시도를 고르면 카드와 월별 추이가 바뀌고, 아래 오른쪽은 상권 4유형 건수와 성장 상권 중 착시성장 비율입니다. 게시한 화면에는 아직 없어 다시 게시한 뒤 반영합니다.
+링크를 열면 '첫 화면'이 먼저 나옵니다. 기준월과 시도를 고르면 카드와 월별 추이가 바뀌고, 아래 오른쪽은 상권 4유형 건수와 성장 상권 중 착시성장 비율입니다. 나머지 네 화면은 아래 캡처와 같습니다.
 
 ![Tableau 첫 화면 (합성)](docs/dashboard/tableau_first_screen.png)
 
