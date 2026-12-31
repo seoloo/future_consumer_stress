@@ -27,6 +27,7 @@
 | 8 | 경기 유동인구 | 2026.01 ~ 03 | 경기도 시군별 유동인구 (`T21_GG_SGG_FLOWPOP`) | 확인 필요 | ○ 공공 |
 | API | NAVER 데이터랩 | 2026.01 ~ 08 | NAVER 검색어트렌드, 쇼핑인사이트 API | 확인 | 인증키 필요 |
 | API | KOSIS OpenAPI | 2026, 2030, 2035, 2040 | 2, 3번과 같은 통계표를 API로 | 확인 | 인증키 필요 |
+| API | 서울 실시간 상권현황 | 수집을 시작한 때부터 (과거 자료 없음) | 서울 열린데이터광장 OA-22385 (신한카드 내국인 결제) | 확인 필요 (실제 호출 전) | 인증키 필요, 수집한 원본은 공개하지 않음 |
 
 - 2, 3번은 API로 다시 받은 값이 파일과 서울 2,080칸, 경기 2,560칸 모두 같았습니다 (2026-10-21, [기록 09](notes/09_api_collection.md)).
 - 4번은 KOSIS 검색에서 부산 구, 군별 표를 찾지 못했습니다. 파일 안에 부산시 내부 작업 시트(`cd1`, `cd2`, 수식)가 남아 있어 부산시가 따로 낸 자료로 보지만, 내려받은 곳은 다시 확인해야 합니다.
@@ -85,6 +86,7 @@
 |---|---|---|---|
 | NAVER 데이터랩 검색어트렌드, 쇼핑인사이트 | 연령대별 검색, 쇼핑 관심도 (메뉴, 상품 아이디어) | `naver_datalab.py` | `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET` |
 | KOSIS OpenAPI | 서울, 경기 장래인구 (2, 3번과 같은 통계) | `kosis.py` → `data/raw/kosis/` | `KOSIS_API_KEY` |
+| 서울 실시간 상권현황 | 주요 장소의 상권 현황 응답 원본 ([기록 32](notes/32_realtime_collection.md)) | `realtime_commercial.py` → `data/realtime/` | `SEOUL_API_KEY` |
 
 인증키는 `.env`에만 두고 저장소에 올리지 않습니다 ([기록 10](notes/10_secrets_and_privacy.md)).
 

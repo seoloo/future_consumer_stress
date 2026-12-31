@@ -31,6 +31,8 @@ Thumbs.db
 data/bronze/
 data/silver/
 data/gold/
+data/realtime/
+data/realtime_sample/
 data/bronze_cache/
 
 # 합성 데이터 (시드로 언제든 다시 만들 수 있음)
